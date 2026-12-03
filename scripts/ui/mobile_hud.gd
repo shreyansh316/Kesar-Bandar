@@ -9,21 +9,37 @@ signal jump_pressed
 signal sprint_changed(active: bool)
 signal action_pressed
 signal attack_pressed
+signal exit_vehicle_pressed
+signal horn_pressed
+signal camera_toggle_pressed
 
 @export var look_zone_start_ratio: float = 0.38
 @export var perf_update_interval: float = 0.25
 
 @onready var joystick: KesarJoystick = $VirtualJoystick
+@onready var on_foot_buttons: Control = $Buttons
 @onready var jump_button: KesarTouchButton = $Buttons/JumpButton
 @onready var sprint_button: KesarTouchButton = $Buttons/SprintButton
 @onready var action_button: KesarTouchButton = $Buttons/ActionButton
 @onready var attack_button: KesarTouchButton = $Buttons/AttackButton
+
+@onready var driving_controls: Control = $DrivingControls
+@onready var steer_left_btn: KesarTouchButton = $DrivingControls/SteerLeftButton
+@onready var steer_right_btn: KesarTouchButton = $DrivingControls/SteerRightButton
+@onready var gas_btn: KesarTouchButton = $DrivingControls/GasButton
+@onready var brake_btn: KesarTouchButton = $DrivingControls/BrakeButton
+@onready var handbrake_btn: KesarTouchButton = $DrivingControls/HandbrakeButton
+@onready var exit_btn: KesarTouchButton = $DrivingControls/ExitButton
+@onready var horn_btn: KesarTouchButton = $DrivingControls/HornButton
+@onready var cam_btn: KesarTouchButton = $DrivingControls/CamButton
+
 @onready var perf_label: Label = $PerfLabel
 @onready var feedback_label: Label = $FeedbackLabel
 
 var _look_touch_index: int = -1
 var _perf_timer: float = 0.0
 var _feedback_timer: float = 0.0
+var _driving_mode: bool = false
 
 
 func _ready() -> void:
@@ -34,8 +50,42 @@ func _ready() -> void:
 	action_button.pressed.connect(_on_action_pressed)
 	attack_button.pressed.connect(_on_attack_pressed)
 
+	exit_btn.pressed.connect(func() -> void: exit_vehicle_pressed.emit())
+	horn_btn.pressed.connect(func() -> void: horn_pressed.emit())
+	cam_btn.pressed.connect(func() -> void: camera_toggle_pressed.emit())
+
+	driving_controls.visible = false
 	perf_label.visible = OS.is_debug_build()
 	feedback_label.text = ""
+
+
+func set_driving_mode(enabled: bool) -> void:
+	_driving_mode = enabled
+	_look_touch_index = -1
+	joystick.visible = not enabled
+	on_foot_buttons.visible = not enabled
+	driving_controls.visible = enabled
+
+
+func get_drive_steer() -> float:
+	var steer: float = 0.0
+	if steer_left_btn.is_button_pressed():
+		steer -= 1.0
+	if steer_right_btn.is_button_pressed():
+		steer += 1.0
+	return steer
+
+
+func get_drive_throttle() -> float:
+	return 1.0 if gas_btn.is_button_pressed() else 0.0
+
+
+func get_drive_brake() -> float:
+	return 1.0 if brake_btn.is_button_pressed() else 0.0
+
+
+func get_drive_handbrake() -> bool:
+	return handbrake_btn.is_button_pressed()
 
 
 func _notification(what: int) -> void:
@@ -100,7 +150,6 @@ func _on_sprint_released() -> void:
 
 func _on_action_pressed() -> void:
 	action_pressed.emit()
-	show_feedback("ACTION")
 
 
 func _on_attack_pressed() -> void:

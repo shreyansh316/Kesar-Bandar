@@ -24,3 +24,13 @@
 - **What it does:** Playable M1 grey-box street with asphalt road, raised sidewalks, 4 multi-story chawl blocks with overhanging balconies, boundary walls, coastal sky, and distance fog.
 - **How to use:** Place player at `ChawlLane/SpawnPoint`.
 - **Known limits:** Grey-box primitives only; Area 1 art pass happens in M5.
+
+## 6. Custom Raycast Vehicle & Taxi (`scripts/vehicles/raycast_vehicle.gd`, `scripts/vehicles/vehicle_stats.gd`, `scenes/vehicles/taxi.tscn`, `data/vehicles/taxi_stats.tres`)
+- **What it does:** `RigidBody3D` + 4 `RayCast3D` spring suspension with anti-roll bar, custom low Center of Mass, rest-sleep damping, arcade lateral grip & handbrake slide, overturned auto-righting, safe `PhysicsShapeQueryParameters3D` exit placement, and 3D engine/skid/crash/horn audio.
+- **How to use:** Assign a `VehicleStats` Resource; call `set_occupied()`, `set_driving_inputs()`, `honk()`, and `find_safe_exit_position()`.
+- **Known limits:** Uses grey-box primitive chassis/wheels; auto-rickshaw and other vehicles will be cloned from this after taxi phone verification.
+
+## 7. Scripted Taxi Test Course (`scenes/tests/taxi_test_course.tscn`, `scripts/tests/taxi_test_course.gd`)
+- **What it does:** Automated 8-stage physics & gameplay test (rest stability, straight acceleration, tight turn + handbrake, 0.2m curb hit, ramp jump/landing, wall crash signal, overturned auto-right, safe exit near wall).
+- **How to use:** Run headless: `.\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . res://scenes/tests/taxi_test_course.tscn`.
+- **Known limits:** Tests physics/audio signals headlessly; touch UI and chase camera feel are verified on phone.

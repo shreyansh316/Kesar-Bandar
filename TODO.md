@@ -20,9 +20,10 @@
 - [x] Confirm M1 controls, camera anti-clipping, and 30+ FPS on real phone
 
 ## M2: Vehicles (Taxi First)
-- [ ] Write `VehicleBody3D` vs Custom Raycast Vehicle physics note
-- [ ] Create `VehicleStats` Resource and `taxi_stats.tres`
-- [ ] Build Kaali-Peeli Taxi (`scenes/vehicles/taxi.tscn`) with enter/exit, auto-right, and audio
-- [ ] Add Driving HUD mode + chase camera vehicle mode
-- [ ] Build & pass scripted `taxi_test_course.tscn`
+- [x] Write `VehicleBody3D` vs Custom Raycast Vehicle physics note (`docs/VEHICLE_PHYSICS.md`)
+- [x] Create `VehicleStats` Resource and `taxi_stats.tres`
+- [x] Build Kaali-Peeli Taxi (`scenes/vehicles/taxi.tscn`) with enter/exit, auto-right, and audio
+- [x] Add Driving HUD mode + chase camera vehicle mode
+- [x] Build & pass scripted `taxi_test_course.tscn` (8/8 checks)
 - [ ] Export taxi debug APK and verify on phone
+- [ ] Clone taxi system for Auto-Rickshaw (lighter, tippier, tighter turns) and test

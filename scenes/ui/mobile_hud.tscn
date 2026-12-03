@@ -22,9 +22,9 @@ text = "FPS: -- | Frame: -- ms"
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -140.0
+offset_left = -160.0
 offset_top = 18.0
-offset_right = 140.0
+offset_right = 160.0
 offset_bottom = 52.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.75, 0.25, 1)
@@ -96,4 +96,129 @@ offset_right = 202.0
 offset_bottom = 154.0
 script = ExtResource("3_btn")
 label_text = "ACT"
+font_size = 20
+
+[node name="DrivingControls" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SteerLeftButton" type="Control" parent="DrivingControls"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -170.0
+offset_right = 156.0
+offset_bottom = -46.0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = "<"
+font_size = 36
+
+[node name="SteerRightButton" type="Control" parent="DrivingControls"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 178.0
+offset_top = -170.0
+offset_right = 302.0
+offset_bottom = -46.0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = ">"
+font_size = 36
+
+[node name="GasButton" type="Control" parent="DrivingControls"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -152.0
+offset_top = -170.0
+offset_right = -28.0
+offset_bottom = -46.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = "GAS"
+font_size = 24
+
+[node name="BrakeButton" type="Control" parent="DrivingControls"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -158.0
+offset_right = -172.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = "BRK"
+font_size = 22
+
+[node name="HandbrakeButton" type="Control" parent="DrivingControls"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -266.0
+offset_top = -278.0
+offset_right = -170.0
+offset_bottom = -182.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = "HB"
+font_size = 20
+
+[node name="ExitButton" type="Control" parent="DrivingControls"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -282.0
+offset_right = -44.0
+offset_bottom = -186.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = "EXIT"
+font_size = 20
+
+[node name="HornButton" type="Control" parent="DrivingControls"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -278.0
+offset_right = 128.0
+offset_bottom = -190.0
+grow_vertical = 0
+script = ExtResource("3_btn")
+label_text = "HORN"
+font_size = 18
+
+[node name="CamButton" type="Control" parent="DrivingControls"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 110.0
+grow_horizontal = 0
+script = ExtResource("3_btn")
+label_text = "CAM"
 font_size = 20

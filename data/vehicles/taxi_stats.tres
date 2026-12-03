@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VehicleStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+vehicle_name = "Kaali-Peeli Taxi"
+top_speed = 24.0
+reverse_speed = 9.0
+acceleration = 16.0
+brake_force = 26.0
+steering_angle_deg = 30.0
+steering_speed = 8.0
+lateral_grip = 9.5
+handbrake_grip = 2.4
+mass = 1150.0
+suspension_rest_length = 0.45
+suspension_stiffness = 36.0
+suspension_damping = 6.5
+anti_roll_stiffness = 12.0
+center_of_mass_y = -0.35
+auto_right_delay = 2.2
