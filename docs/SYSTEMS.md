@@ -44,3 +44,8 @@
 - **What it does:** `NavigationAgent3D` pedestrians with 7 states (`IDLE`, `WALK`, `RUN`, `REACT`, `TALK`, `FLEE`, `DEAD`), 4 behavior roles (`STROLLER`, `CHAI_STALL`, `BARGAINING`, `CHATTING_PAIR`), stuck-detection recovery, crash/gunfire threat reactions, and distance-based pooling capped by quality (`12` / `20` / `30`).
 - **How to use:** Add `PedestrianManager` to the world, call `set_focus_target(node)`, `set_quality_cap()`, and `notify_threat(pos)`.
 - **Known limits:** Uses color-varied low-poly grey-box capsules/boxes; character art & animations are upgraded in Phases 11 & 13.
+
+## 10. Traffic System (`scenes/vehicles/traffic_vehicle.tscn`, `scripts/vehicles/traffic_vehicle.gd`, `scripts/vehicles/traffic_manager.gd`)
+- **What it does:** Pooled `TrafficVehicle`s following Area 1 lane loops, using `FrontSensor` (`RayCast3D`) to yield/stop for obstacles and honk (`horn_beep.wav`), with a `4.5s` stuck-detection respawn rule to prevent deadlocks.
+- **How to use:** Add `TrafficManager` to the world and call `set_focus_target(node)`.
+- **Known limits:** Uses simplified `CharacterBody3D` movement for low CPU cost on budget phones; player vehicles remain full `RaycastVehicle`s.

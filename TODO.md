@@ -41,4 +41,8 @@
 - [ ] Verify Phase 6 pedestrian behavior & FPS on phone
 
 ## Phase 7: Traffic
-- [ ] Lane-path traffic, yielding, honking, pooling, stuck-detection/respawn
+- [x] Lane-path traffic, yielding, honking, pooling, stuck-detection/respawn
+- [ ] Verify Phase 7 traffic & FPS on phone
+
+## Phase 8: Combat
+- [ ] Melee + guns, touch auto-aim assist, health/damage, weapon switching, death/recovery

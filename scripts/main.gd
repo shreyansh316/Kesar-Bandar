@@ -2,12 +2,14 @@ extends Node3D
 
 const Area1District = preload("res://scripts/world/area1_district.gd")
 const PedestrianManager = preload("res://scripts/npcs/pedestrian_manager.gd")
+const TrafficManager = preload("res://scripts/vehicles/traffic_manager.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
 @onready var mobile_hud: CanvasLayer = $MobileHUD
 @onready var area1: Area1District = $Area1District
 @onready var ped_mgr: PedestrianManager = $PedestrianManager
+@onready var traffic_mgr: TrafficManager = $TrafficManager
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -16,6 +18,8 @@ func _ready() -> void:
 	ravi.global_position = area1.get_spawn_point()
 	area1.set_focus_target(ravi)
 	ped_mgr.set_focus_target(ravi)
+	traffic_mgr.set_focus_target(ravi)
+	traffic_mgr.set_focus_target(ravi)
 	follow_camera.set_target(ravi)
 	for node: Node in get_tree().get_nodes_in_group("vehicles"):
 		if node is RaycastVehicle:
@@ -106,6 +110,7 @@ func _enter_vehicle(vehicle: RaycastVehicle) -> void:
 	vehicle.set_occupied(true)
 	area1.set_focus_target(vehicle)
 	ped_mgr.set_focus_target(vehicle)
+	traffic_mgr.set_focus_target(vehicle)
 	follow_camera.set_target(vehicle)
 	follow_camera.set_vehicle_mode(true)
 	mobile_hud.set_driving_mode(true)
@@ -127,6 +132,7 @@ func _exit_active_vehicle() -> void:
 	ravi.visible = true
 	area1.set_focus_target(ravi)
 	ped_mgr.set_focus_target(ravi)
+	traffic_mgr.set_focus_target(ravi)
 	follow_camera.set_target(ravi)
 	follow_camera.set_vehicle_mode(false)
 	mobile_hud.set_driving_mode(false)
