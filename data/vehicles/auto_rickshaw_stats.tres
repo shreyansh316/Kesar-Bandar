@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VehicleStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+vehicle_name = "Auto-Rickshaw"
+top_speed = 18.5
+reverse_speed = 7.0
+acceleration = 19.0
+brake_force = 24.0
+steering_angle_deg = 40.0
+steering_speed = 11.0
+lateral_grip = 7.8
+handbrake_grip = 2.0
+mass = 420.0
+suspension_rest_length = 0.4
+suspension_stiffness = 46.0
+suspension_damping = 8.5
+anti_roll_stiffness = 5.0
+center_of_mass_y = -0.22
+auto_right_delay = 2.0

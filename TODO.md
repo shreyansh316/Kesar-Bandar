@@ -25,5 +25,8 @@
 - [x] Build Kaali-Peeli Taxi (`scenes/vehicles/taxi.tscn`) with enter/exit, auto-right, and audio
 - [x] Add Driving HUD mode + chase camera vehicle mode
 - [x] Build & pass scripted `taxi_test_course.tscn` (8/8 checks)
-- [ ] Export taxi debug APK and verify on phone
-- [ ] Clone taxi system for Auto-Rickshaw (lighter, tippier, tighter turns) and test
+- [x] Clone taxi system for Auto-Rickshaw (lighter, tippier, tighter turns) and pass `auto_rickshaw_test_course.tscn` (8/8 checks)
+- [ ] Verify Phase 3 Taxi & Auto-Rickshaw on phone
+
+## Phase 4: More Vehicles
+- [ ] Motorcycle, Scooter, Painted Truck, Local Bus, Cycle Rickshaw (`VehicleStats` + scenes + scripted test courses)

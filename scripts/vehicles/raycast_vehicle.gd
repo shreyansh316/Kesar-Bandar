@@ -39,6 +39,7 @@ var _wheel_spin: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group("vehicles")
 	if stats == null:
 		stats = VehicleStats.new()
 

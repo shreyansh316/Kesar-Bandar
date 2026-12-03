@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/chawl_lane.tscn" id="2_chawl"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/follow_camera.tscn" id="4_cam"]
 [ext_resource type="PackedScene" path="res://scenes/ui/mobile_hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/taxi.tscn" id="6_taxi"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/auto_rickshaw.tscn" id="7_auto"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -16,6 +17,9 @@ script = ExtResource("1_main")
 
 [node name="Taxi" parent="." instance=ExtResource("6_taxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.25, 2.0)
+
+[node name="AutoRickshaw" parent="." instance=ExtResource("7_auto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.25, -4.0)
 
 [node name="FollowCamera" parent="." instance=ExtResource("4_cam")]
 

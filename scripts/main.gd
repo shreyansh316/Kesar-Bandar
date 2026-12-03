@@ -1,7 +1,6 @@
 extends Node3D
 
 @onready var ravi: CharacterBody3D = $Ravi
-@onready var taxi: RaycastVehicle = $Taxi
 @onready var follow_camera: Node3D = $FollowCamera
 @onready var mobile_hud: CanvasLayer = $MobileHUD
 @onready var spawn_point: Marker3D = $ChawlLane/SpawnPoint
@@ -63,11 +62,27 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _on_action_pressed() -> void:
-	if _active_vehicle == null and taxi.can_enter(ravi.global_position):
-		_enter_vehicle(taxi)
-	else:
-		ravi.trigger_action()
-		mobile_hud.show_feedback("ACTION")
+	if _active_vehicle == null:
+		var nearest: RaycastVehicle = _find_nearest_enterable_vehicle()
+		if nearest != null:
+			_enter_vehicle(nearest)
+			return
+	ravi.trigger_action()
+	mobile_hud.show_feedback("ACTION")
+
+
+func _find_nearest_enterable_vehicle() -> RaycastVehicle:
+	var best: RaycastVehicle = null
+	var best_dist: float = INF
+	for node: Node in get_tree().get_nodes_in_group("vehicles"):
+		if node is RaycastVehicle:
+			var veh: RaycastVehicle = node
+			if veh.can_enter(ravi.global_position):
+				var d: float = veh.global_position.distance_to(ravi.global_position)
+				if d < best_dist:
+					best_dist = d
+					best = veh
+	return best
 
 
 func _enter_vehicle(vehicle: RaycastVehicle) -> void:
@@ -82,7 +97,8 @@ func _enter_vehicle(vehicle: RaycastVehicle) -> void:
 	follow_camera.set_target(vehicle)
 	follow_camera.set_vehicle_mode(true)
 	mobile_hud.set_driving_mode(true)
-	mobile_hud.show_feedback("TAXI")
+	var label: String = vehicle.stats.vehicle_name.to_upper() if vehicle.stats != null else "VEHICLE"
+	mobile_hud.show_feedback(label)
 
 
 func _exit_active_vehicle() -> void:
