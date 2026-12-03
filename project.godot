@@ -18,6 +18,7 @@ config/icon="res://assets/textures/icon.png"
 [autoload]
 
 GameState="*res://scripts/autoload/game_state.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 
 [display]
 

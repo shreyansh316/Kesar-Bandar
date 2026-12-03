@@ -69,4 +69,8 @@
 - [ ] Verify Phase 13 visual look & FPS on phone
 
 ## Phase 14: Audio, Weather & Atmosphere
-- [ ] Audio buses, fictional radio, ambient audio, day/night cycle, monsoon rain
+- [x] Audio buses, fictional radio, ambient audio, day/night cycle, monsoon rain
+- [ ] Verify Phase 14 audio & weather FPS on phone
+
+## Phase 15: Menus, Save, Optimization & Release
+- [ ] Main menu, pause, settings, persistent save/load, soak test, release prep

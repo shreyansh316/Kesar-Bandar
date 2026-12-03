@@ -74,3 +74,8 @@
 - **What it does:** Adds Food Stall health restoration (`₹25` -> `+40 HP`), Seafront Stunt Jump bonus (`₹150`), Cricket timing mini-game (`₹50`), and data-driven Taxi Run & Street Race side missions, plus `skip_active_mission()` for QA.
 - **How to use:** Tap `ACT` at the Chawl Tea Stall to eat, hit the Seafront ramp at >12 m/s, or start side missions from `MissionManager`.
 - **Known limits:** Cricket mini-game exposes `play_cricket_swing(accuracy)` for UI/mission integration.
+
+## 16. Audio, Radio & Weather (`scripts/autoload/audio_manager.gd`, `scripts/world/weather_atmosphere.gd`)
+- **What it does:** `AudioManager` sets up `Master`, `Music`, `SFX`, `Voice`, and `Ambient` buses, cycles fictional radio stations (`Kesar FM 92.4`, `Bandar Retro 101`), and layers city/rain loops. `WeatherAtmosphere` drives the 24h day/night light/fog cycle and 140-particle monsoon rain.
+- **How to use:** Call `AudioManager.set_bus_volume(bus, val)`, `AudioManager.cycle_radio_station()`, and `weather.set_rain(bool)`.
+- **Known limits:** Uses procedural `.wav` loops; final 90s Hindi-inspired music & voiceovers will be swapped in later.

@@ -1,14 +1,14 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Phase 13 Complete → Starting Phase 14 (Audio, Weather & Atmosphere)
+**Current Phase:** Phase 14 Complete → Starting Phase 15 (Menus, Save, Optimization & Release)
 **Branch:** `auto-build` (never push to `main`)
 
 ## Completed Phases (Headless Regression Passed)
-- **Phase 1–12:** Setup, controls, 7 vehicles, Area 1, NPCs, traffic, combat, police, Missions 1–8 + side activities, characters/dialogue.
-- **Phase 13:** Indian art pass — 512×512 textures (`chawl_plaster`, `truck_art`, `film_hoarding`, `monsoon_puddle`), rooftop water tanks, clotheslines, overhead wires, fictional signboards (`RAMESH CHAI`, `MEENA VIDEO`, `RAJHANS TALKIES`, etc.), `build/kesar-bandar-p13-debug.apk`.
+- **Phase 1–13:** Setup, controls, 7 vehicles, Area 1, NPCs, traffic, combat, police, Missions 1–8 + side activities, characters/dialogue, Indian art pass.
+- **Phase 14:** `AudioManager` autoload (5 audio buses + volume API, fictional radio stations), `WeatherAtmosphere` (day/night cycle + mobile monsoon rain particles), `build/kesar-bandar-p14-debug.apk`.
 
 ## Untested on Phone (Pending User Verification at End)
-- Phase 3–13: Visual look & texel consistency on phone, FPS with textured art pass, touch controls.
+- Phase 3–14: Audio bus balance, radio/rain sound quality, monsoon rain FPS on phone.
 
 ## Next Step
-Phase 14: Audio buses (`Master`, `Music`, `SFX`, `Voice`, `Ambient`), fictional 90s radio stations, layered ambient sound, day/night cycle, and monsoon rain effects.
+Phase 15: Main menu, Pause & Settings menu (graphics Low/Med/High, volume sliders, subtitles), persistent save/load, 30-min soak test simulation, full regression across all 12 test scenes, final APK (`build/kesar-bandar-p15-debug.apk`), tag `phase-15-done`, and final report.

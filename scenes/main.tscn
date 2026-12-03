@@ -19,11 +19,17 @@
 [ext_resource type="Script" path="res://scripts/ui/dialogue_manager.gd" id="17_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/named_character.tscn" id="18_nc"]
 [ext_resource type="Script" path="res://scripts/world/side_activities.gd" id="19_sa"]
+[ext_resource type="Script" path="res://scripts/world/weather_atmosphere.gd" id="20_wx"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
 [node name="Area1District" parent="." instance=ExtResource("2_area1")]
+
+[node name="WeatherAtmosphere" type="Node3D" parent="."]
+script = ExtResource("20_wx")
+sun_light_path = NodePath("../Area1District/SunLight")
+world_env_path = NodePath("../Area1District/WorldEnvironment")
 
 [node name="SideActivities" type="Node3D" parent="."]
 script = ExtResource("19_sa")

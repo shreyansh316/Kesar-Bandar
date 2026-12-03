@@ -7,6 +7,7 @@ const WantedManager = preload("res://scripts/police/wanted_manager.gd")
 const MissionManager = preload("res://scripts/missions/mission_manager.gd")
 const DialogueManager = preload("res://scripts/ui/dialogue_manager.gd")
 const SideActivities = preload("res://scripts/world/side_activities.gd")
+const WeatherAtmosphere = preload("res://scripts/world/weather_atmosphere.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -18,6 +19,7 @@ const SideActivities = preload("res://scripts/world/side_activities.gd")
 @onready var mission_mgr: MissionManager = $MissionManager
 @onready var dialogue_mgr: DialogueManager = $DialogueManager
 @onready var side_act: SideActivities = $SideActivities
+@onready var weather: WeatherAtmosphere = $WeatherAtmosphere
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -29,6 +31,7 @@ func _ready() -> void:
 	traffic_mgr.set_focus_target(ravi)
 	wanted_mgr.set_target(ravi)
 	mission_mgr.set_player_ref(ravi)
+	weather.set_follow_target(ravi)
 	follow_camera.set_target(ravi)
 
 	GameState.money_changed.connect(mobile_hud.update_money)
@@ -175,6 +178,7 @@ func _exit_active_vehicle() -> void:
 	traffic_mgr.set_focus_target(ravi)
 	wanted_mgr.set_target(ravi)
 	mission_mgr.set_player_ref(ravi)
+	weather.set_follow_target(ravi)
 	follow_camera.set_target(ravi)
 	wanted_mgr.busted_triggered.connect(_on_ravi_busted)
 	wanted_mgr.escaped_police.connect(func() -> void: mobile_hud.show_feedback("ESCAPED POLICE"))
