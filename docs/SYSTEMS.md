@@ -64,3 +64,8 @@
 - **What it does:** Loads JSON missions with start markers, multi-step reach objectives, optional countdown timers, fail/retry, rewards, QA skip, and persistent `user://kesar_bandar_save.json` via `GameState`.
 - **How to use:** Tap `ACT` near a start beacon (or call `start_mission(id)`).
 - **Known limits:** Currently supports coordinate-reach and timed driving objectives; custom combat/chase triggers are added in Phase 12.
+
+## 14. Characters & Dialogue (`scenes/npcs/named_character.tscn`, `scripts/ui/dialogue_manager.gd`, `data/dialogue/intro_dialogue.json`, `docs/VOICE.md`)
+- **What it does:** `NamedCharacter` with distinct outfit/scarf colors and idle/talk head-bob animation; `DialogueManager` renders Hinglish text + English subtitles, emotion tags, and optional `res://assets/audio/voice/<voice_id>.ogg` playback.
+- **How to use:** Call `dialogue_mgr.play_sequence("m01_intro")` and tap `ACT` to advance.
+- **Known limits:** No TTS shipped yet; see `docs/VOICE.md` for actor swap-in workflow.

@@ -57,4 +57,8 @@
 - [ ] Verify Phase 10 missions & HUD on phone
 
 ## Phase 11: Characters, Dialogue & Voice
-- [ ] Named characters, Hinglish dialogue + English subtitles, `docs/VOICE.md`
+- [x] Named characters, Hinglish dialogue + English subtitles, `docs/VOICE.md`
+- [ ] Verify Phase 11 dialogue & subtitles on phone
+
+## Phase 12: Missions 4–8 & Side Activities
+- [ ] Missions 4–8 + taxi runs, street races, stunt jumps, cricket mini-game, food stalls

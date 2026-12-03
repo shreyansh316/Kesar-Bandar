@@ -5,6 +5,7 @@ const PedestrianManager = preload("res://scripts/npcs/pedestrian_manager.gd")
 const TrafficManager = preload("res://scripts/vehicles/traffic_manager.gd")
 const WantedManager = preload("res://scripts/police/wanted_manager.gd")
 const MissionManager = preload("res://scripts/missions/mission_manager.gd")
+const DialogueManager = preload("res://scripts/ui/dialogue_manager.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -14,6 +15,7 @@ const MissionManager = preload("res://scripts/missions/mission_manager.gd")
 @onready var traffic_mgr: TrafficManager = $TrafficManager
 @onready var wanted_mgr: WantedManager = $WantedManager
 @onready var mission_mgr: MissionManager = $MissionManager
+@onready var dialogue_mgr: DialogueManager = $DialogueManager
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -101,6 +103,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _on_action_pressed() -> void:
+	if dialogue_mgr.is_playing():
+		dialogue_mgr.advance_line()
+		return
 	if _active_vehicle == null:
 		var nearest: RaycastVehicle = _find_nearest_enterable_vehicle()
 		if nearest != null:

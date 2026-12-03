@@ -1,0 +1,30 @@
+{
+  "sequences": {
+    "m01_intro": [
+      {
+        "line_id": "m01_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Paanch saal baad Kesar Bandar ki hawa bhi badal gayi hai...",
+        "english": "After five years, even the air in Kesar Bandar has changed...",
+        "emotion": "reflective",
+        "voice_id": "m01_ravi_01"
+      },
+      {
+        "line_id": "m01_salim_01",
+        "speaker": "Salim",
+        "hinglish": "Arre Ravi bhai! Chawl pe Dattu ke gunde ghoom rahe hain, jaldi aao!",
+        "english": "Ravi bro! Dattu's goons are hanging around the chawl, hurry!",
+        "emotion": "urgent",
+        "voice_id": "m01_salim_01"
+      },
+      {
+        "line_id": "m01_meena_01",
+        "speaker": "Meena",
+        "hinglish": "Pehle apni taxi pakdo, phir market ka hisaab dekhte hain.",
+        "english": "Grab a taxi first, then we'll settle scores at the market.",
+        "emotion": "focused",
+        "voice_id": "m01_meena_01"
+      }
+    ]
+  }
+}

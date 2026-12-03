@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://scripts/vehicles/traffic_manager.gd" id="14_trfmgr"]
 [ext_resource type="Script" path="res://scripts/police/wanted_manager.gd" id="15_wanted"]
 [ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="16_mission"]
+[ext_resource type="Script" path="res://scripts/ui/dialogue_manager.gd" id="17_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/named_character.tscn" id="18_nc"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -33,6 +35,18 @@ script = ExtResource("15_wanted")
 
 [node name="MissionManager" type="Node3D" parent="."]
 script = ExtResource("16_mission")
+
+[node name="DialogueManager" type="CanvasLayer" parent="."]
+script = ExtResource("17_dlg")
+
+[node name="Salim" parent="." instance=ExtResource("18_nc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.2, 12.0)
+
+[node name="Meena" parent="." instance=ExtResource("18_nc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.0, 0.2, -36.0)
+character_name = "Meena"
+outfit_color = Color(0.68, 0.22, 0.45, 1)
+accent_color = Color(0.95, 0.88, 0.35, 1)
 
 [node name="Ravi" parent="." instance=ExtResource("3_ravi")]
 
