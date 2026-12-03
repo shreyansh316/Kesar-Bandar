@@ -27,6 +27,8 @@ var _last_progress_pos: Vector3 = Vector3.ZERO
 var _roam_origin: Vector3 = Vector3.ZERO
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity") as float
 
+static var _cached_mats: Array[StandardMaterial3D] = []
+
 const SHIRT_COLORS: Array[Color] = [
 	Color(0.92, 0.48, 0.16, 1.0),
 	Color(0.22, 0.62, 0.68, 1.0),
@@ -39,6 +41,11 @@ const SHIRT_COLORS: Array[Color] = [
 func _ready() -> void:
 	add_to_group("pedestrians")
 	nav_agent.velocity_computed.connect(_on_nav_velocity_computed)
+	if _cached_mats.is_empty():
+		for col: Color in SHIRT_COLORS:
+			var m: StandardMaterial3D = StandardMaterial3D.new()
+			m.albedo_color = col
+			_cached_mats.append(m)
 
 
 func activate(spawn_pos: Vector3, variant_idx: int, assigned_role: BehaviorRole) -> void:
@@ -54,9 +61,8 @@ func activate(spawn_pos: Vector3, variant_idx: int, assigned_role: BehaviorRole)
 	_last_progress_pos = spawn_pos
 	_stuck_timer = 0.0
 
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = SHIRT_COLORS[variant_idx % SHIRT_COLORS.size()]
-	torso_mesh.set_surface_override_material(0, mat)
+	if not _cached_mats.is_empty():
+		torso_mesh.set_surface_override_material(0, _cached_mats[variant_idx % _cached_mats.size()])
 
 	if role == BehaviorRole.CHATTING_PAIR or role == BehaviorRole.BARGAINING:
 		_enter_state(State.TALK, randf_range(2.5, 5.0))

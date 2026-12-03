@@ -28,6 +28,7 @@ func _ready() -> void:
 	var st1: String = AudioManager.cycle_radio_station()
 	var st2: String = AudioManager.cycle_radio_station()
 	var st0: String = AudioManager.cycle_radio_station()
+	AudioManager.set_rain_active(false)
 	var radio_ok: bool = st1 == "Kesar FM 92.4" and st2 == "Bandar Retro 101" and st0 == "Off"
 	if not radio_ok:
 		_all_ok = false
@@ -51,5 +52,5 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _done:
 		_quit_timer += delta
-		if _quit_timer >= 0.1:
+		if _quit_timer >= 0.25:
 			get_tree().quit(0 if _all_ok else 1)

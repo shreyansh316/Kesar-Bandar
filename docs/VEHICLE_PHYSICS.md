@@ -14,3 +14,17 @@
 **Pick: Custom Raycast Vehicle (`RigidBody3D` + `RayCast3D` suspension).**
 
 **Justification:** For an open-world arcade game on budget Android phones, predictability and zero physics bugs (no curb-flipping, no rest jitter, no sinking) matter more than simulator tire physics. A custom raycast `RigidBody3D` gives us direct control over lateral grip, handbrake slides, anti-roll, rest-sleep damping, and auto-righting, all driven by a single `VehicleStats` Resource per vehicle.
+
+---
+
+## 7-Vehicle Stats & Measured Feel Metrics (`step_b_driving_feel_test.tscn`)
+
+| Vehicle | Mass (kg) | Top Speed (m/s) | Steer Angle (deg) | 0–80% Time (s) | Brake Dist (m) | Turn Diam (m) | Slide Recovery (s) |
+|---|---|---|---|---|---|---|---|
+| **Kaali-Peeli Taxi** | 1150 | 24.0 | 30.0 | 1.30 | 7.1 | 32.9 | 0.67 |
+| **Auto-Rickshaw** | 420 | 18.5 | 40.0 | 0.83 | 4.7 | 10.2 | 0.95 |
+| **Garuda 350 Motorcycle** | 210 | 28.0 | 32.0 | 1.10 | 8.4 | 2.8 | 2.05 |
+| **Vayu 150 Scooter** | 135 | 19.5 | 36.0 | 1.05 | 5.5 | 8.1 | 1.88 |
+| **Sagar Painted Truck** | 4200 | 19.0 | 23.0 | 1.27 | 5.3 | 61.4 | 0.38 |
+| **Kesar Mahanagar Bus** | 5800 | 17.5 | 26.0 | 1.22 | 4.9 | 69.0 | 0.32 |
+| **Cycle Rickshaw** | 180 | 9.5 | 42.0 | 0.87 | 1.7 | 3.7 | 1.28 |

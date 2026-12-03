@@ -7,6 +7,7 @@ var money: int = 500
 var wanted_level: int = 0
 var quality_level: int = 1 # 0=Low, 1=Medium, 2=High
 var subtitles_enabled: bool = true
+var auto_steer_assist: bool = false
 var completed_missions: Array[String] = []
 
 const SAVE_PATH: String = "user://kesar_bandar_save.json"
@@ -22,6 +23,7 @@ func save_game() -> bool:
 		"money": money,
 		"quality_level": quality_level,
 		"subtitles_enabled": subtitles_enabled,
+		"auto_steer_assist": auto_steer_assist,
 		"completed_missions": completed_missions,
 	}
 	var f: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -44,6 +46,7 @@ func load_game() -> bool:
 	money = int(data.get("money", 500))
 	quality_level = int(data.get("quality_level", 1))
 	subtitles_enabled = bool(data.get("subtitles_enabled", true))
+	auto_steer_assist = bool(data.get("auto_steer_assist", false))
 	completed_missions.clear()
 	for m: Variant in data.get("completed_missions", []):
 		completed_missions.append(str(m))

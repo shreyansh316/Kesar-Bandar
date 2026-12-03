@@ -106,6 +106,10 @@ func _physics_process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_SPACE):
 			handbrake = true
 
+		if GameState.auto_steer_assist and absf(steer) < 0.05 and throttle > 0.1:
+			var yaw_err: float = angle_difference(_active_vehicle.global_rotation.y, follow_camera.get_yaw())
+			steer = clampf(-yaw_err * 1.4, -0.5, 0.5)
+
 		_active_vehicle.set_driving_inputs(clampf(steer, -1.0, 1.0), throttle, brake, handbrake)
 
 

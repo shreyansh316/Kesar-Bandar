@@ -74,7 +74,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var off: Vector3 = vehicle_pivot_offset if _vehicle_mode else pivot_offset
 	var desired_pos: Vector3 = _target.global_position + off
-	var weight: float = 1.0 - exp(-follow_smoothness * delta)
+	var dyn_smooth: float = follow_smoothness * (1.8 if _vehicle_mode else 1.0)
+	var weight: float = 1.0 - exp(-dyn_smooth * delta)
 	global_position = global_position.lerp(desired_pos, weight)
 
 	if _vehicle_mode:

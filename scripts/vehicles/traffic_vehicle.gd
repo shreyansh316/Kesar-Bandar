@@ -23,6 +23,8 @@ var _stuck_timer: float = 0.0
 var _last_progress_pos: Vector3 = Vector3.ZERO
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity") as float
 
+static var _cached_mats: Array[StandardMaterial3D] = []
+
 const VARIANT_COLORS: Array[Color] = [
 	Color(0.95, 0.76, 0.12, 1.0), # Taxi/Auto yellow
 	Color(0.8, 0.14, 0.14, 1.0),  # Bus red
@@ -33,6 +35,11 @@ const VARIANT_COLORS: Array[Color] = [
 
 func _ready() -> void:
 	add_to_group("traffic_vehicles")
+	if _cached_mats.is_empty():
+		for col: Color in VARIANT_COLORS:
+			var m: StandardMaterial3D = StandardMaterial3D.new()
+			m.albedo_color = col
+			_cached_mats.append(m)
 
 
 func activate(waypoints: PackedVector3Array, start_idx: int, variant: int) -> void:
@@ -55,9 +62,8 @@ func activate(waypoints: PackedVector3Array, start_idx: int, variant: int) -> vo
 	_horn_cooldown = 0.0
 	is_honking_recently = false
 
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = VARIANT_COLORS[variant % VARIANT_COLORS.size()]
-	body_mesh.set_surface_override_material(0, mat)
+	if not _cached_mats.is_empty():
+		body_mesh.set_surface_override_material(0, _cached_mats[variant % _cached_mats.size()])
 
 
 func deactivate() -> void:

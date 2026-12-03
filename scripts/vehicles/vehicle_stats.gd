@@ -19,3 +19,4 @@ extends Resource
 @export var auto_right_delay: float = 2.2
 @export var lean_angle_deg: float = 0.0
 @export var turn_torque_multiplier: float = 6.2
+@export var high_speed_steer_scale: float = 0.48

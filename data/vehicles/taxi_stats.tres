@@ -20,3 +20,4 @@ suspension_damping = 6.5
 anti_roll_stiffness = 12.0
 center_of_mass_y = -0.35
 auto_right_delay = 2.2
+turn_torque_multiplier = 8.2

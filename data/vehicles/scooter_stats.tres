@@ -21,3 +21,5 @@ anti_roll_stiffness = 26.0
 center_of_mass_y = -0.34
 auto_right_delay = 1.8
 lean_angle_deg = 16.0
+turn_torque_multiplier = 8.8
+high_speed_steer_scale = 0.62

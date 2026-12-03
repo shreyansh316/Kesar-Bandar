@@ -21,3 +21,4 @@ anti_roll_stiffness = 22.0
 center_of_mass_y = -0.2
 auto_right_delay = 2.6
 lean_angle_deg = 0.0
+turn_torque_multiplier = 12.5

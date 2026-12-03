@@ -15,6 +15,7 @@ var _bench_box: VBoxContainer = null
 
 var _quality_btn: Button = null
 var _subtitles_btn: Button = null
+var _autosteer_btn: Button = null
 var _bench_label: Label = null
 
 var _tuning_stats: VehicleStats = null
@@ -84,6 +85,12 @@ func toggle_subtitles() -> void:
 	_refresh_labels()
 
 
+func toggle_auto_steer() -> void:
+	GameState.auto_steer_assist = not GameState.auto_steer_assist
+	GameState.save_game()
+	_refresh_labels()
+
+
 func apply_tuning_values(grip: float, steer_spd: float, susp_stiff: float, top_spd: float) -> void:
 	if _tuning_stats == null:
 		return
@@ -104,6 +111,8 @@ func _refresh_labels() -> void:
 	var q_names: Array[String] = ["Quality: Low (12 NPCs)", "Quality: Medium (20 NPCs)", "Quality: High (30 NPCs)"]
 	_quality_btn.text = q_names[GameState.quality_level % 3]
 	_subtitles_btn.text = "Subtitles: ON" if GameState.subtitles_enabled else "Subtitles: OFF"
+	if _autosteer_btn != null:
+		_autosteer_btn.text = "Auto-Steer Assist: ON" if GameState.auto_steer_assist else "Auto-Steer Assist: OFF"
 
 
 func _sync_tuning_sliders() -> void:
@@ -175,6 +184,10 @@ func _build_ui() -> void:
 	_subtitles_btn = Button.new()
 	_subtitles_btn.pressed.connect(toggle_subtitles)
 	_main_box.add_child(_subtitles_btn)
+
+	_autosteer_btn = Button.new()
+	_autosteer_btn.pressed.connect(toggle_auto_steer)
+	_main_box.add_child(_autosteer_btn)
 
 	_add_bus_slider(_main_box, "Master Volume", "Master")
 	_add_bus_slider(_main_box, "Music / Radio Volume", "Music")

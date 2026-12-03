@@ -131,12 +131,6 @@ func _physics_process(delta: float) -> void:
 	if _crash_cooldown > 0.0:
 		_crash_cooldown -= delta
 
-	_current_steer = move_toward(
-		_current_steer,
-		_steer_input * deg_to_rad(stats.steering_angle_deg),
-		stats.steering_speed * delta
-	)
-
 	var grounded_count: int = 0
 	var compressions: Array[float] = [0.0, 0.0, 0.0, 0.0]
 	var up_dir: Vector3 = global_transform.basis.y.normalized()
@@ -173,6 +167,14 @@ func _physics_process(delta: float) -> void:
 	var forward_speed: float = linear_velocity.dot(forward)
 	var lateral_speed: float = linear_velocity.dot(right)
 
+	var speed_ratio: float = clampf(absf(forward_speed) / maxf(stats.top_speed, 1.0), 0.0, 1.0)
+	var steer_limit_scale: float = lerpf(1.0, stats.high_speed_steer_scale, speed_ratio * speed_ratio)
+	_current_steer = move_toward(
+		_current_steer,
+		_steer_input * deg_to_rad(stats.steering_angle_deg) * steer_limit_scale,
+		stats.steering_speed * delta
+	)
+
 	if grounded_count >= 2:
 		# Drive & brake
 		if _throttle_input > 0.01 and forward_speed < stats.top_speed:
@@ -193,9 +195,11 @@ func _physics_process(delta: float) -> void:
 		var grip: float = stats.handbrake_grip if _handbrake else stats.lateral_grip
 		apply_central_force(-right * (lateral_speed * grip * mass))
 
-		# Handbrake longitudinal drag
+		# Handbrake longitudinal drag & clean slide recovery damping
 		if _handbrake and absf(forward_speed) > 0.4:
 			apply_central_force(-forward * (signf(forward_speed) * stats.brake_force * 0.45 * mass))
+		if absf(_steer_input) < 0.05 and absf(angular_velocity.y) > 0.05:
+			angular_velocity.y = move_toward(angular_velocity.y, 0.0, 4.5 * delta)
 
 		# Rest stability: eliminate micro-jitter when parked
 		if _throttle_input < 0.01 and _brake_input < 0.01 and linear_velocity.length() < 0.25 and angular_velocity.length() < 0.25:
