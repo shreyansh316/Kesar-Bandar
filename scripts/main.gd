@@ -9,6 +9,8 @@ const DialogueManager = preload("res://scripts/ui/dialogue_manager.gd")
 const SideActivities = preload("res://scripts/world/side_activities.gd")
 const WeatherAtmosphere = preload("res://scripts/world/weather_atmosphere.gd")
 const GameMenus = preload("res://scripts/ui/game_menus.gd")
+const BenchmarkRunner = preload("res://scripts/tools/benchmark_runner.gd")
+const BugNoteLogger = preload("res://scripts/tools/bug_note_logger.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -22,6 +24,8 @@ const GameMenus = preload("res://scripts/ui/game_menus.gd")
 @onready var side_act: SideActivities = $SideActivities
 @onready var weather: WeatherAtmosphere = $WeatherAtmosphere
 @onready var game_menus: GameMenus = $GameMenus
+@onready var bench_runner: BenchmarkRunner = $BenchmarkRunner
+@onready var bench_focus: Marker3D = $BenchmarkFocus
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -64,8 +68,12 @@ func _ready() -> void:
 	mobile_hud.horn_pressed.connect(_on_horn_pressed)
 	mobile_hud.camera_toggle_pressed.connect(follow_camera.toggle_vehicle_distance)
 	mobile_hud.menu_pressed.connect(game_menus.toggle_menu)
+	mobile_hud.bug_note_pressed.connect(_on_bug_note_pressed)
 	game_menus.quality_changed.connect(_apply_quality_setting)
 	game_menus.new_game_requested.connect(_on_new_game_requested)
+	game_menus.benchmark_requested.connect(_on_benchmark_requested)
+	bench_runner.benchmark_finished.connect(_on_benchmark_finished)
+	game_menus.set_tuning_stats(($Taxi as RaycastVehicle).stats)
 
 	ravi.health_changed.connect(mobile_hud.update_health)
 	ravi.weapon_changed.connect(mobile_hud.update_weapon)
@@ -156,6 +164,7 @@ func _enter_vehicle(vehicle: RaycastVehicle) -> void:
 	ravi.process_mode = Node.PROCESS_MODE_DISABLED
 
 	vehicle.set_occupied(true)
+	game_menus.set_tuning_stats(vehicle.stats)
 	wanted_mgr.notify_vehicle_changed()
 	area1.set_focus_target(vehicle)
 	ped_mgr.set_focus_target(vehicle)
@@ -238,3 +247,35 @@ func _on_new_game_requested() -> void:
 	if _active_vehicle != null:
 		_exit_active_vehicle()
 	ravi.respawn(area1.get_spawn_point())
+
+
+func _on_bug_note_pressed() -> void:
+	var pos: Vector3 = _active_vehicle.global_position if _active_vehicle != null else ravi.global_position
+	var veh_name: String = _active_vehicle.stats.vehicle_name if (_active_vehicle != null and _active_vehicle.stats != null) else "OnFoot"
+	var mid: String = mission_mgr.get_active_mission_id()
+	BugNoteLogger.append_note(pos, veh_name, mid, Engine.get_frames_per_second())
+	mobile_hud.show_feedback("BUG NOTE SAVED")
+
+
+func _on_benchmark_requested() -> void:
+	var markers: Dictionary = area1.get_district_markers()
+	var pts: Array[Vector3] = []
+	for key: String in ["chawl_lane", "market_gali", "seafront", "station_road", "rajhans_talkies"]:
+		if markers.has(key):
+			pts.append(markers[key] as Vector3)
+	area1.set_focus_target(bench_focus)
+	ped_mgr.set_focus_target(bench_focus)
+	traffic_mgr.set_focus_target(bench_focus)
+	wanted_mgr.set_target(bench_focus)
+	wanted_mgr.report_crime(2, 1)
+	bench_runner.start_benchmark(pts, bench_focus)
+
+
+func _on_benchmark_finished(summary_text: String) -> void:
+	var target: Node3D = _active_vehicle if _active_vehicle != null else ravi
+	area1.set_focus_target(target)
+	ped_mgr.set_focus_target(target)
+	traffic_mgr.set_focus_target(target)
+	wanted_mgr.set_target(target)
+	wanted_mgr.clear_wanted()
+	game_menus.show_benchmark_summary(summary_text)

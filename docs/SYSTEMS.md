@@ -84,3 +84,8 @@
 - **What it does:** Pause/Settings overlay (`MENU` button) with Quality (`Low/Med/High`), Subtitles toggle, Master/Music/SFX volume sliders, New Game reset, and automatic persistent save/load on pause/close (`user://kesar_bandar_save.json`).
 - **How to use:** Tap `MENU` in top-right of `MobileHUD` to pause and adjust settings.
 - **Known limits:** English UI strings only (`strings_en.json`); release AAB requires user's external release keystore.
+
+## 18. Phone Test Tools (`scripts/tools/benchmark_runner.gd`, `scripts/tools/bug_note_logger.gd`, `scripts/ui/game_menus.gd`)
+- **What it does:** Adds 5-district `BenchmarkRunner` (Avg FPS, 1% Low FPS, Worst Frame ms, Static Mem, Device/RAM/GPU/Renderer/Quality info, saved to `user://benchmark_result.txt` + on-screen summary), debug-only `BUG` note button (`user://bug_notes.txt`), and debug-only live `VehicleStats` tuning sliders.
+- **How to use:** Tap `MENU` → `RUN 5-DISTRICT BENCHMARK` or `VEHICLE TUNING (DEBUG)`; tap `BUG` in top-right HUD to log position/vehicle/mission/FPS.
+- **Known limits:** Live tuning edits in-memory `VehicleStats` for the current session; benchmark flies camera without player driving physics.

@@ -1,6 +1,6 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Phase 15 Complete (All 15 Phases Built & Headless Regression Passed)
+**Current Phase:** Improvement Run — Step A Complete → Starting Step B (Driving Feel)
 **Branch:** `auto-build` (never push to `main`)
 
 ## Completed Phases (Headless Regression Passed — 0 Errors, 0 Warnings)
