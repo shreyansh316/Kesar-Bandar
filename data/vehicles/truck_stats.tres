@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+vehicle_name = "Sagar Painted Truck"
+top_speed = 19.0
+reverse_speed = 7.0
+acceleration = 13.0
+brake_force = 22.0
+steering_angle_deg = 23.0
+steering_speed = 5.0
+lateral_grip = 8.5
+handbrake_grip = 2.8
+mass = 4200.0
+suspension_rest_length = 0.52
+suspension_stiffness = 40.0
+suspension_damping = 8.0
+anti_roll_stiffness = 22.0
+center_of_mass_y = -0.2
+auto_right_delay = 2.6
+lean_angle_deg = 0.0

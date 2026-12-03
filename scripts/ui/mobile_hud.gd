@@ -9,9 +9,11 @@ signal jump_pressed
 signal sprint_changed(active: bool)
 signal action_pressed
 signal attack_pressed
+signal weapon_switch_pressed
 signal exit_vehicle_pressed
 signal horn_pressed
 signal camera_toggle_pressed
+signal menu_pressed
 
 @export var look_zone_start_ratio: float = 0.38
 @export var perf_update_interval: float = 0.25
@@ -22,6 +24,7 @@ signal camera_toggle_pressed
 @onready var sprint_button: KesarTouchButton = $Buttons/SprintButton
 @onready var action_button: KesarTouchButton = $Buttons/ActionButton
 @onready var attack_button: KesarTouchButton = $Buttons/AttackButton
+@onready var weapon_button: KesarTouchButton = $Buttons/WeaponButton
 
 @onready var driving_controls: Control = $DrivingControls
 @onready var steer_left_btn: KesarTouchButton = $DrivingControls/SteerLeftButton
@@ -32,8 +35,11 @@ signal camera_toggle_pressed
 @onready var exit_btn: KesarTouchButton = $DrivingControls/ExitButton
 @onready var horn_btn: KesarTouchButton = $DrivingControls/HornButton
 @onready var cam_btn: KesarTouchButton = $DrivingControls/CamButton
+@onready var menu_btn: KesarTouchButton = $MenuButton
 
 @onready var perf_label: Label = $PerfLabel
+@onready var stats_label: Label = $StatsLabel
+@onready var mission_label: Label = $MissionLabel
 @onready var feedback_label: Label = $FeedbackLabel
 
 var _look_touch_index: int = -1
@@ -49,10 +55,12 @@ func _ready() -> void:
 	sprint_button.released.connect(_on_sprint_released)
 	action_button.pressed.connect(_on_action_pressed)
 	attack_button.pressed.connect(_on_attack_pressed)
+	weapon_button.pressed.connect(func() -> void: weapon_switch_pressed.emit())
 
 	exit_btn.pressed.connect(func() -> void: exit_vehicle_pressed.emit())
 	horn_btn.pressed.connect(func() -> void: horn_pressed.emit())
 	cam_btn.pressed.connect(func() -> void: camera_toggle_pressed.emit())
+	menu_btn.pressed.connect(func() -> void: menu_pressed.emit())
 
 	driving_controls.visible = false
 	perf_label.visible = OS.is_debug_build()
@@ -124,6 +132,40 @@ func _unhandled_input(event: InputEvent) -> void:
 		if drag_event.index == _look_touch_index:
 			look_dragged.emit(drag_event.relative)
 			get_viewport().set_input_as_handled()
+
+
+var _hp_text: String = "HP: 100/100"
+var _wpn_text: String = "Fists"
+var _money_text: String = "₹500"
+var _wanted_text: String = ""
+
+
+func update_health(current: float, max_val: float) -> void:
+	_hp_text = "HP: %d/%d" % [int(current), int(max_val)]
+	_refresh_stats_label()
+
+
+func update_weapon(weapon_name: String, ammo: int, is_gun: bool) -> void:
+	_wpn_text = "%s (%d)" % [weapon_name, ammo] if is_gun else weapon_name
+	_refresh_stats_label()
+
+
+func update_money(amount: int) -> void:
+	_money_text = "₹%d" % amount
+	_refresh_stats_label()
+
+
+func update_wanted(level: int) -> void:
+	_wanted_text = " | *".repeat(level) if level > 0 else ""
+	_refresh_stats_label()
+
+
+func _refresh_stats_label() -> void:
+	stats_label.text = "%s | %s | %s%s" % [_hp_text, _wpn_text, _money_text, _wanted_text]
+
+
+func update_mission_text(text: String) -> void:
+	mission_label.text = text
 
 
 func show_feedback(message: String) -> void:

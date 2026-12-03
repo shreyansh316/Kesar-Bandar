@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/phase12_missions_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="2_mm"]
+[ext_resource type="Script" path="res://scripts/world/side_activities.gd" id="3_sa"]
+
+[node name="Phase12MissionsTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="MissionManager" type="Node3D" parent="."]
+script = ExtResource("2_mm")
+
+[node name="SideActivities" type="Node3D" parent="."]
+script = ExtResource("3_sa")
+
+[node name="PlayerMarker" type="Marker3D" parent="."]

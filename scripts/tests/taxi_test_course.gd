@@ -1,6 +1,9 @@
 extends Node3D
 
-@onready var taxi: RaycastVehicle = $Taxi
+@export var vehicle_path: NodePath = NodePath("Taxi")
+@export var test_label: String = "TAXI TEST"
+
+var taxi: RaycastVehicle
 
 var _phase: int = 0
 var _timer: float = 0.0
@@ -10,9 +13,10 @@ var _all_passed: bool = true
 
 
 func _ready() -> void:
+	taxi = get_node(vehicle_path) as RaycastVehicle
 	taxi.set_occupied(true)
 	taxi.crash_occurred.connect(func(_spd: float) -> void: _crash_detected = true)
-	print("[TAXI TEST] Starting automated course...")
+	print("[%s] Starting automated course..." % test_label)
 
 
 func _physics_process(delta: float) -> void:
@@ -89,7 +93,7 @@ func _physics_process(delta: float) -> void:
 			var ok: bool = exit_pos.z > -39.2 or exit_pos.y > 1.5
 			_record("Safe Exit Near Wall", ok, "exit_pos=%s" % str(exit_pos))
 			taxi.set_occupied(false)
-			print("[TAXI TEST] RESULT: %s" % ("ALL PASSED" if _all_passed else "FAILED"))
+			print("[%s] RESULT: %s" % [test_label, "ALL PASSED" if _all_passed else "FAILED"])
 			_next_phase()
 
 		8:
@@ -112,4 +116,4 @@ func _place_taxi(pos: Vector3, yaw: float) -> void:
 func _record(test_name: String, passed: bool, details: String) -> void:
 	if not passed:
 		_all_passed = false
-	print("[TAXI TEST] %s: %s (%s)" % [test_name, "PASS" if passed else "FAIL", details])
+	print("[%s] %s: %s (%s)" % [test_label, test_name, "PASS" if passed else "FAIL", details])

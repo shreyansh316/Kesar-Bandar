@@ -17,6 +17,7 @@ signal crash_occurred(impact_speed: float)
 	$Visual/WheelMeshRL,
 	$Visual/WheelMeshRR
 ]
+@onready var visual_root: Node3D = $Visual
 @onready var engine_player: AudioStreamPlayer3D = $Audio/EnginePlayer
 @onready var skid_player: AudioStreamPlayer3D = $Audio/SkidPlayer
 @onready var crash_player: AudioStreamPlayer3D = $Audio/CrashPlayer
@@ -39,6 +40,7 @@ var _wheel_spin: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group("vehicles")
 	if stats == null:
 		stats = VehicleStats.new()
 
@@ -184,7 +186,7 @@ func _physics_process(delta: float) -> void:
 		# Steering torque
 		var speed_factor: float = clampf(absf(forward_speed) / 4.5, 0.0, 1.0)
 		var dir_sign: float = 1.0 if forward_speed >= -0.2 else -1.0
-		var yaw_torque: float = -_current_steer * dir_sign * speed_factor * mass * 6.2
+		var yaw_torque: float = -_current_steer * dir_sign * speed_factor * mass * stats.turn_torque_multiplier
 		apply_torque(Vector3.UP * yaw_torque)
 
 		# Lateral grip (handbrake lowers grip for arcade slides)
@@ -207,6 +209,11 @@ func _physics_process(delta: float) -> void:
 	_wheel_spin += (forward_speed / maxf(wheel_radius, 0.1)) * delta
 	for m: Node3D in wheel_meshes:
 		m.rotation.x = -_wheel_spin
+
+	if stats.lean_angle_deg > 0.01:
+		var lean_factor: float = clampf(absf(forward_speed) / 8.0, 0.0, 1.0)
+		var target_lean: float = -_steer_input * deg_to_rad(stats.lean_angle_deg) * lean_factor
+		visual_root.rotation.z = lerpf(visual_root.rotation.z, target_lean, clampf(8.0 * delta, 0.0, 1.0))
 
 	_update_auto_right(delta)
 	_update_audio(grounded_count, absf(forward_speed), absf(lateral_speed))
