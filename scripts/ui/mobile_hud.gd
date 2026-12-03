@@ -13,6 +13,7 @@ signal weapon_switch_pressed
 signal exit_vehicle_pressed
 signal horn_pressed
 signal camera_toggle_pressed
+signal menu_pressed
 
 @export var look_zone_start_ratio: float = 0.38
 @export var perf_update_interval: float = 0.25
@@ -34,6 +35,7 @@ signal camera_toggle_pressed
 @onready var exit_btn: KesarTouchButton = $DrivingControls/ExitButton
 @onready var horn_btn: KesarTouchButton = $DrivingControls/HornButton
 @onready var cam_btn: KesarTouchButton = $DrivingControls/CamButton
+@onready var menu_btn: KesarTouchButton = $MenuButton
 
 @onready var perf_label: Label = $PerfLabel
 @onready var stats_label: Label = $StatsLabel
@@ -58,6 +60,7 @@ func _ready() -> void:
 	exit_btn.pressed.connect(func() -> void: exit_vehicle_pressed.emit())
 	horn_btn.pressed.connect(func() -> void: horn_pressed.emit())
 	cam_btn.pressed.connect(func() -> void: camera_toggle_pressed.emit())
+	menu_btn.pressed.connect(func() -> void: menu_pressed.emit())
 
 	driving_controls.visible = false
 	perf_label.visible = OS.is_debug_build()

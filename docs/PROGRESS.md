@@ -1,14 +1,27 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Phase 14 Complete → Starting Phase 15 (Menus, Save, Optimization & Release)
+**Current Phase:** Phase 15 Complete (All 15 Phases Built & Headless Regression Passed)
 **Branch:** `auto-build` (never push to `main`)
 
-## Completed Phases (Headless Regression Passed)
-- **Phase 1–13:** Setup, controls, 7 vehicles, Area 1, NPCs, traffic, combat, police, Missions 1–8 + side activities, characters/dialogue, Indian art pass.
-- **Phase 14:** `AudioManager` autoload (5 audio buses + volume API, fictional radio stations), `WeatherAtmosphere` (day/night cycle + mobile monsoon rain particles), `build/kesar-bandar-p14-debug.apk`.
+## Completed Phases (Headless Regression Passed — 0 Errors, 0 Warnings)
+- **Phase 1 (M0):** Project setup, folders, Android export, blank APK. (Phone-verified.)
+- **Phase 2 (M1):** Grey-box Chawl Lane, Ravi controller, anti-clipping follow camera, multi-touch HUD. (Phone-verified.)
+- **Phase 3:** Custom raycast vehicle system, Kaali-Peeli Taxi + Auto-Rickshaw, `build/kesar-bandar-p03-debug.apk`.
+- **Phase 4:** Motorcycle, Scooter, Truck, Bus, Cycle Rickshaw (40/40 checks), `build/kesar-bandar-p04-debug.apk`.
+- **Phase 5:** 1.5 km × 1.5 km Area 1 grey-box, 390-polygon NavMesh, distance chunk culling, `build/kesar-bandar-p05-debug.apk`.
+- **Phase 6:** `NavigationAgent3D` pedestrians (7 states, pooling, quality caps 12/20/30), `build/kesar-bandar-p06-debug.apk`.
+- **Phase 7:** Lane-path traffic (yielding, honking, pooling, anti-deadlock respawn), `build/kesar-bandar-p07-debug.apk`.
+- **Phase 8:** Combat (Fists, Cricket Bat, Country Pistol, Sawed Shotgun, touch auto-aim assist), `build/kesar-bandar-p08-debug.apk`.
+- **Phase 9:** 3-level wanted system, witnesses, foot & jeep police, LOS escape, busted/wasted penalty, `build/kesar-bandar-p09-debug.apk`.
+- **Phase 10:** Data-driven `MissionManager` + Missions 1–3 + save/load, `build/kesar-bandar-p10-debug.apk`.
+- **Phase 11:** `NamedCharacter` + `DialogueManager` (Hinglish + English subtitles) + `docs/VOICE.md`, `build/kesar-bandar-p11-debug.apk`.
+- **Phase 12:** Missions 4–8 + side activities (Food Stall, Stunt Jump, Cricket, Taxi Run, Street Race) + QA skip, `build/kesar-bandar-p12-debug.apk`.
+- **Phase 13:** Stylized 1992 Indian art pass (<=512px textures, truck art, hoardings, signboards, wires, tanks, puddles), `build/kesar-bandar-p13-debug.apk`.
+- **Phase 14:** `AudioManager` (5 buses + fictional radio), `WeatherAtmosphere` (day/night + monsoon rain), `build/kesar-bandar-p14-debug.apk`.
+- **Phase 15:** `GameMenus` (Pause/Settings: quality, subtitles, volume sliders), persistent save/load, `docs/PERF.md`, `docs/RELEASE_CHECKLIST.md`, 1800-tick soak check, `build/kesar-bandar-p15-debug.apk`.
 
-## Untested on Phone (Pending User Verification at End)
-- Phase 3–14: Audio bus balance, radio/rain sound quality, monsoon rain FPS on phone.
-
-## Next Step
-Phase 15: Main menu, Pause & Settings menu (graphics Low/Med/High, volume sliders, subtitles), persistent save/load, 30-min soak test simulation, full regression across all 12 test scenes, final APK (`build/kesar-bandar-p15-debug.apk`), tag `phase-15-done`, and final report.
+## UNTESTED on Phone (Pending User Hardware Verification)
+- **Touch Feel:** Vehicle steering/pedals, `WPN`/`MENU` button reachability, auto-aim cone feel.
+- **FPS & Thermal/Heat:** Real-device 30+ FPS hold across Area 1 with traffic + pedestrians + rain on 3+ budget phones, plus 30-min real-phone soak & heat check.
+- **Audio & Voice Quality:** Speaker/headphone balance across all 5 buses, radio/SFX mix, and future actor voiceovers.
+- **Release AAB Signing:** External release keystore generation and Play Console AAB export (`docs/RELEASE_CHECKLIST.md`).

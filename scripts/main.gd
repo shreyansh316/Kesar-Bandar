@@ -8,6 +8,7 @@ const MissionManager = preload("res://scripts/missions/mission_manager.gd")
 const DialogueManager = preload("res://scripts/ui/dialogue_manager.gd")
 const SideActivities = preload("res://scripts/world/side_activities.gd")
 const WeatherAtmosphere = preload("res://scripts/world/weather_atmosphere.gd")
+const GameMenus = preload("res://scripts/ui/game_menus.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -20,11 +21,14 @@ const WeatherAtmosphere = preload("res://scripts/world/weather_atmosphere.gd")
 @onready var dialogue_mgr: DialogueManager = $DialogueManager
 @onready var side_act: SideActivities = $SideActivities
 @onready var weather: WeatherAtmosphere = $WeatherAtmosphere
+@onready var game_menus: GameMenus = $GameMenus
 
 var _active_vehicle: RaycastVehicle = null
 
 
 func _ready() -> void:
+	GameState.load_game()
+	_apply_quality_setting(GameState.quality_level)
 	ravi.global_position = area1.get_spawn_point()
 	area1.set_focus_target(ravi)
 	ped_mgr.set_focus_target(ravi)
@@ -59,6 +63,9 @@ func _ready() -> void:
 	mobile_hud.exit_vehicle_pressed.connect(_exit_active_vehicle)
 	mobile_hud.horn_pressed.connect(_on_horn_pressed)
 	mobile_hud.camera_toggle_pressed.connect(follow_camera.toggle_vehicle_distance)
+	mobile_hud.menu_pressed.connect(game_menus.toggle_menu)
+	game_menus.quality_changed.connect(_apply_quality_setting)
+	game_menus.new_game_requested.connect(_on_new_game_requested)
 
 	ravi.health_changed.connect(mobile_hud.update_health)
 	ravi.weapon_changed.connect(mobile_hud.update_weapon)
@@ -205,6 +212,29 @@ func _on_ravi_died() -> void:
 
 func _on_ravi_busted() -> void:
 	mobile_hud.show_feedback("BUSTED — RESPAWNING")
+	if _active_vehicle != null:
+		_exit_active_vehicle()
+	ravi.respawn(area1.get_spawn_point())
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		GameState.save_game()
+
+
+func _apply_quality_setting(level: int) -> void:
+	var ped_caps: Array[int] = [12, 20, 30]
+	var trf_caps: Array[int] = [6, 8, 12]
+	var idx: int = clampi(level, 0, 2)
+	ped_mgr.set_quality_cap(ped_caps[idx])
+	traffic_mgr.set_active_cap(trf_caps[idx])
+
+
+func _on_new_game_requested() -> void:
+	GameState.money = 500
+	GameState.completed_missions.clear()
+	GameState.set_wanted(0)
+	GameState.save_game()
 	if _active_vehicle != null:
 		_exit_active_vehicle()
 	ravi.respawn(area1.get_spawn_point())

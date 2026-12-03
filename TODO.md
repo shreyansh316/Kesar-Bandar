@@ -73,4 +73,6 @@
 - [ ] Verify Phase 14 audio & weather FPS on phone
 
 ## Phase 15: Menus, Save, Optimization & Release
-- [ ] Main menu, pause, settings, persistent save/load, soak test, release prep
+- [x] Main/Pause/Settings menu, persistent save/load, localization strings, soak test, release/privacy docs
+- [ ] Real-phone verification (3+ phones, 30-min soak, thermal/heat, audio balance)
+- [ ] External release keystore + release AAB (`docs/RELEASE_CHECKLIST.md`)

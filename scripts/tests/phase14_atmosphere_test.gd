@@ -5,10 +5,13 @@ const WeatherAtmosphere = preload("res://scripts/world/weather_atmosphere.gd")
 @onready var wx: WeatherAtmosphere = $WeatherAtmosphere
 
 
+var _all_ok: bool = true
+var _quit_timer: float = 0.0
+var _done: bool = false
+
+
 func _ready() -> void:
 	print("[PHASE 14 TEST] Starting audio, radio & weather verification...")
-	var all_ok: bool = true
-
 	# 1. Audio buses
 	var bus_ok: bool = true
 	for bname: String in ["Master", "Music", "SFX", "Voice", "Ambient"]:
@@ -18,7 +21,7 @@ func _ready() -> void:
 	if absf(AudioManager.get_bus_volume("Music") - 0.5) > 0.01:
 		bus_ok = false
 	if not bus_ok:
-		all_ok = false
+		_all_ok = false
 	print("[PHASE 14 TEST] 5 Audio Buses & Sliders: %s" % ("PASS" if bus_ok else "FAIL"))
 
 	# 2. Fictional Radio
@@ -27,7 +30,7 @@ func _ready() -> void:
 	var st0: String = AudioManager.cycle_radio_station()
 	var radio_ok: bool = st1 == "Kesar FM 92.4" and st2 == "Bandar Retro 101" and st0 == "Off"
 	if not radio_ok:
-		all_ok = false
+		_all_ok = false
 	print("[PHASE 14 TEST] Fictional Radio Cycle: %s (%s -> %s -> %s)" % ["PASS" if radio_ok else "FAIL", st1, st2, st0])
 
 	# 3. Day/Night & Monsoon Rain
@@ -38,8 +41,15 @@ func _ready() -> void:
 	var wx_ok: bool = wx.time_of_day != start_t and wx.is_raining
 	wx.set_rain(false)
 	if not wx_ok:
-		all_ok = false
+		_all_ok = false
 	print("[PHASE 14 TEST] Day/Night & Monsoon Rain: %s" % ("PASS" if wx_ok else "FAIL"))
 
-	print("[PHASE 14 TEST] RESULT: %s" % ("ALL PASSED" if all_ok else "FAILED"))
-	get_tree().quit(0 if all_ok else 1)
+	print("[PHASE 14 TEST] RESULT: %s" % ("ALL PASSED" if _all_ok else "FAILED"))
+	_done = true
+
+
+func _process(delta: float) -> void:
+	if _done:
+		_quit_timer += delta
+		if _quit_timer >= 0.1:
+			get_tree().quit(0 if _all_ok else 1)

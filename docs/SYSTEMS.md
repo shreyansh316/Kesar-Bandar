@@ -79,3 +79,8 @@
 - **What it does:** `AudioManager` sets up `Master`, `Music`, `SFX`, `Voice`, and `Ambient` buses, cycles fictional radio stations (`Kesar FM 92.4`, `Bandar Retro 101`), and layers city/rain loops. `WeatherAtmosphere` drives the 24h day/night light/fog cycle and 140-particle monsoon rain.
 - **How to use:** Call `AudioManager.set_bus_volume(bus, val)`, `AudioManager.cycle_radio_station()`, and `weather.set_rain(bool)`.
 - **Known limits:** Uses procedural `.wav` loops; final 90s Hindi-inspired music & voiceovers will be swapped in later.
+
+## 17. Menus, Settings & Persistence (`scripts/ui/game_menus.gd`, `data/locale/strings_en.json`, `docs/PERF.md`, `docs/RELEASE_CHECKLIST.md`)
+- **What it does:** Pause/Settings overlay (`MENU` button) with Quality (`Low/Med/High`), Subtitles toggle, Master/Music/SFX volume sliders, New Game reset, and automatic persistent save/load on pause/close (`user://kesar_bandar_save.json`).
+- **How to use:** Tap `MENU` in top-right of `MobileHUD` to pause and adjust settings.
+- **Known limits:** English UI strings only (`strings_en.json`); release AAB requires user's external release keystore.
