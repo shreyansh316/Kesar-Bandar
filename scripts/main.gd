@@ -3,6 +3,7 @@ extends Node3D
 const Area1District = preload("res://scripts/world/area1_district.gd")
 const PedestrianManager = preload("res://scripts/npcs/pedestrian_manager.gd")
 const TrafficManager = preload("res://scripts/vehicles/traffic_manager.gd")
+const WantedManager = preload("res://scripts/police/wanted_manager.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -10,6 +11,7 @@ const TrafficManager = preload("res://scripts/vehicles/traffic_manager.gd")
 @onready var area1: Area1District = $Area1District
 @onready var ped_mgr: PedestrianManager = $PedestrianManager
 @onready var traffic_mgr: TrafficManager = $TrafficManager
+@onready var wanted_mgr: WantedManager = $WantedManager
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -39,7 +41,10 @@ func _ready() -> void:
 
 	ravi.health_changed.connect(mobile_hud.update_health)
 	ravi.weapon_changed.connect(mobile_hud.update_weapon)
-	ravi.gunfire_fired.connect(func(pos: Vector3) -> void: ped_mgr.notify_threat(pos))
+	ravi.gunfire_fired.connect(func(pos: Vector3) -> void:
+		var witnesses: int = ped_mgr.notify_threat(pos)
+		wanted_mgr.report_crime(witnesses, 1)
+	)
 	ravi.died.connect(_on_ravi_died)
 
 
@@ -114,6 +119,7 @@ func _enter_vehicle(vehicle: RaycastVehicle) -> void:
 	ravi.process_mode = Node.PROCESS_MODE_DISABLED
 
 	vehicle.set_occupied(true)
+	wanted_mgr.notify_vehicle_changed()
 	area1.set_focus_target(vehicle)
 	ped_mgr.set_focus_target(vehicle)
 	traffic_mgr.set_focus_target(vehicle)
@@ -139,7 +145,15 @@ func _exit_active_vehicle() -> void:
 	area1.set_focus_target(ravi)
 	ped_mgr.set_focus_target(ravi)
 	traffic_mgr.set_focus_target(ravi)
+	wanted_mgr.set_target(ravi)
 	follow_camera.set_target(ravi)
+
+	GameState.money_changed.connect(mobile_hud.update_money)
+	GameState.wanted_changed.connect(mobile_hud.update_wanted)
+	mobile_hud.update_money(GameState.money)
+	mobile_hud.update_wanted(GameState.wanted_level)
+	wanted_mgr.busted_triggered.connect(_on_ravi_busted)
+	wanted_mgr.escaped_police.connect(func() -> void: mobile_hud.show_feedback("ESCAPED POLICE"))
 	follow_camera.set_vehicle_mode(false)
 	mobile_hud.set_driving_mode(false)
 	mobile_hud.show_feedback("EXIT")
@@ -151,9 +165,18 @@ func _on_horn_pressed() -> void:
 
 
 func _on_ravi_died() -> void:
-	mobile_hud.show_feedback("WASTED — RESPAWNING")
+	var penalty: int = GameState.apply_penalty(100)
+	wanted_mgr.clear_wanted()
+	mobile_hud.show_feedback("WASTED (-₹%d)" % penalty)
 	get_tree().create_timer(1.5).timeout.connect(func() -> void:
 		if _active_vehicle != null:
 			_exit_active_vehicle()
 		ravi.respawn(area1.get_spawn_point())
 	)
+
+
+func _on_ravi_busted() -> void:
+	mobile_hud.show_feedback("BUSTED — RESPAWNING")
+	if _active_vehicle != null:
+		_exit_active_vehicle()
+	ravi.respawn(area1.get_spawn_point())

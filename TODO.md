@@ -49,4 +49,8 @@
 - [ ] Verify Phase 8 combat & auto-aim on phone
 
 ## Phase 9: Police & Wanted System
-- [ ] 3 wanted levels, witnesses, foot/vehicle police, escape rules, busted/wasted flow
+- [x] 3 wanted levels, witnesses, foot/vehicle police, escape rules, busted/wasted flow
+- [ ] Verify Phase 9 police chases & escape on phone
+
+## Phase 10: Mission System & Missions 1–3
+- [ ] Data-driven mission system + Missions 1–3 (`Welcome Home`, `First Fare`, `Hafta`)

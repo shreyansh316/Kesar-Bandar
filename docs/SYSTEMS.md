@@ -54,3 +54,8 @@
 - **What it does:** `WeaponData` Resource-driven inventory (`Fists`, `Cricket Bat`, `Country Pistol`, `Sawed Shotgun`), touch auto-aim assist (`60°` forward/camera cone), ammo tracking, `gunfire_fired` threat alerts, `WPN` HUD button, and Ravi health/death/respawn flow.
 - **How to use:** Tap `WPN` to cycle weapons, `ATK` to attack/shoot; call `take_damage()` / `heal()` / `respawn()`.
 - **Known limits:** Uses instant hitscan/cone auto-aim without projectile tracers yet.
+
+## 12. Police & Wanted System (`scripts/autoload/game_state.gd`, `scripts/police/wanted_manager.gd`, `scenes/npcs/police_unit.tscn`)
+- **What it does:** `GameState` tracks `money` and `wanted_level` (0–3). `WantedManager` requires living witnesses (`witness_count > 0`) to raise wanted level, spawns foot officers and police jeeps, uses `RayCast3D` LOS (non-cheating) for pursuit and escape timers (2x faster on hidden vehicle swap), and enforces busted/wasted money penalties + respawn.
+- **How to use:** Call `wanted_mgr.report_crime(witnesses, severity)` and `wanted_mgr.notify_vehicle_changed()`.
+- **Known limits:** Police jeeps use `CharacterBody3D` + NavMesh rather than full `RaycastVehicle` to avoid getting stuck in alleys.

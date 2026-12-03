@@ -130,8 +130,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
-var _hp_text: String = "HP: 100"
+var _hp_text: String = "HP: 100/100"
 var _wpn_text: String = "Fists"
+var _money_text: String = "₹500"
+var _wanted_text: String = ""
 
 
 func update_health(current: float, max_val: float) -> void:
@@ -144,8 +146,18 @@ func update_weapon(weapon_name: String, ammo: int, is_gun: bool) -> void:
 	_refresh_stats_label()
 
 
+func update_money(amount: int) -> void:
+	_money_text = "₹%d" % amount
+	_refresh_stats_label()
+
+
+func update_wanted(level: int) -> void:
+	_wanted_text = " | *".repeat(level) if level > 0 else ""
+	_refresh_stats_label()
+
+
 func _refresh_stats_label() -> void:
-	stats_label.text = "%s | %s" % [_hp_text, _wpn_text]
+	stats_label.text = "%s | %s | %s%s" % [_hp_text, _wpn_text, _money_text, _wanted_text]
 
 
 func show_feedback(message: String) -> void:
