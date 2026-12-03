@@ -1,0 +1,188 @@
+[gd_scene load_steps=19 format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_coastal"]
+sky_top_color = Color(0.24, 0.45, 0.72, 1)
+sky_horizon_color = Color(0.92, 0.68, 0.45, 1)
+ground_bottom_color = Color(0.18, 0.16, 0.15, 1)
+ground_horizon_color = Color(0.75, 0.56, 0.39, 1)
+
+[sub_resource type="Sky" id="Sky_coastal"]
+sky_material = SubResource("ProceduralSkyMaterial_coastal")
+
+[sub_resource type="Environment" id="Environment_chawl"]
+background_mode = 2
+sky = SubResource("Sky_coastal")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.86, 0.72, 0.56, 1)
+fog_density = 0.008
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asphalt"]
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sidewalk"]
+size = Vector3(6, 0.2, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sidewalk"]
+size = Vector3(6, 0.2, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_concrete"]
+albedo_color = Color(0.56, 0.53, 0.48, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chawl"]
+size = Vector3(12, 10, 26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chawl"]
+size = Vector3(12, 10, 26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ochre"]
+albedo_color = Color(0.82, 0.57, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teal"]
+albedo_color = Color(0.26, 0.52, 0.54, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_terracotta"]
+albedo_color = Color(0.74, 0.35, 0.26, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_balcony"]
+size = Vector3(2.2, 0.3, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony"]
+size = Vector3(2.2, 0.3, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(100, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+size = Vector3(100, 4, 1)
+
+[node name="ChawlLane" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_chawl")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 24, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_asphalt")
+
+[node name="SidewalkWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SidewalkWest"]
+shape = SubResource("BoxShape3D_sidewalk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SidewalkWest"]
+mesh = SubResource("BoxMesh_sidewalk")
+surface_material_override/0 = SubResource("StandardMaterial3D_concrete")
+
+[node name="SidewalkEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SidewalkEast"]
+shape = SubResource("BoxShape3D_sidewalk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SidewalkEast"]
+mesh = SubResource("BoxMesh_sidewalk")
+surface_material_override/0 = SubResource("StandardMaterial3D_concrete")
+
+[node name="ChawlWestA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, -16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChawlWestA"]
+shape = SubResource("BoxShape3D_chawl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChawlWestA"]
+mesh = SubResource("BoxMesh_chawl")
+surface_material_override/0 = SubResource("StandardMaterial3D_ochre")
+
+[node name="Balcony" type="StaticBody3D" parent="ChawlWestA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, -1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChawlWestA/Balcony"]
+shape = SubResource("BoxShape3D_balcony")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChawlWestA/Balcony"]
+mesh = SubResource("BoxMesh_balcony")
+surface_material_override/0 = SubResource("StandardMaterial3D_concrete")
+
+[node name="ChawlWestB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChawlWestB"]
+shape = SubResource("BoxShape3D_chawl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChawlWestB"]
+mesh = SubResource("BoxMesh_chawl")
+surface_material_override/0 = SubResource("StandardMaterial3D_terracotta")
+
+[node name="ChawlEastA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChawlEastA"]
+shape = SubResource("BoxShape3D_chawl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChawlEastA"]
+mesh = SubResource("BoxMesh_chawl")
+surface_material_override/0 = SubResource("StandardMaterial3D_teal")
+
+[node name="ChawlEastB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChawlEastB"]
+shape = SubResource("BoxShape3D_chawl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChawlEastB"]
+mesh = SubResource("BoxMesh_chawl")
+surface_material_override/0 = SubResource("StandardMaterial3D_ochre")
+
+[node name="Balcony" type="StaticBody3D" parent="ChawlEastB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, -1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChawlEastB/Balcony"]
+shape = SubResource("BoxShape3D_balcony")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChawlEastB/Balcony"]
+mesh = SubResource("BoxMesh_balcony")
+surface_material_override/0 = SubResource("StandardMaterial3D_concrete")
+
+[node name="BoundaryNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -45)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoundaryNorth"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BoundaryNorth"]
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = SubResource("StandardMaterial3D_terracotta")
+
+[node name="BoundarySouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 45)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoundarySouth"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BoundarySouth"]
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = SubResource("StandardMaterial3D_terracotta")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)

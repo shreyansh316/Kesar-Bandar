@@ -1,14 +1,22 @@
 extends Node3D
 
-@export var rotation_speed: float = 0.8
-
-@onready var cube: MeshInstance3D = $Cube
-@onready var status_label: Label = $HUD/StatusLabel
+@onready var ravi: CharacterBody3D = $Ravi
+@onready var follow_camera: Node3D = $FollowCamera
+@onready var mobile_hud: CanvasLayer = $MobileHUD
+@onready var spawn_point: Marker3D = $ChawlLane/SpawnPoint
 
 
 func _ready() -> void:
-	status_label.text = "Kesar Bandar — M0 Boot OK (%s)" % RenderingServer.get_video_adapter_name()
+	ravi.global_position = spawn_point.global_position
+	follow_camera.set_target(ravi)
+
+	mobile_hud.move_input_changed.connect(ravi.set_move_input)
+	mobile_hud.look_dragged.connect(follow_camera.apply_look_delta)
+	mobile_hud.jump_pressed.connect(ravi.request_jump)
+	mobile_hud.sprint_changed.connect(ravi.set_sprint)
+	mobile_hud.action_pressed.connect(ravi.trigger_action)
+	mobile_hud.attack_pressed.connect(ravi.trigger_attack)
 
 
-func _process(delta: float) -> void:
-	cube.rotate_y(rotation_speed * delta)
+func _physics_process(_delta: float) -> void:
+	ravi.set_camera_yaw(follow_camera.get_yaw())

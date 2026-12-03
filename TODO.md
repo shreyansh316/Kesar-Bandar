@@ -13,7 +13,8 @@
 - [ ] Push `main` to GitHub (`https://github.com/shreyansh316/Kesar-Bandar.git`)
 
 ## M1: Grey-box & Player
-- [ ] Grey-box Chawl Lane (`scenes/world/chawl_lane.tscn`)
-- [ ] Third-person Ravi controller (`scenes/player/ravi.tscn`)
-- [ ] Anti-clipping follow camera (`scenes/player/follow_camera.tscn`)
-- [ ] Multi-touch virtual joystick, look-drag, action buttons, and debug FPS/frame-time HUD (`scenes/ui/mobile_hud.tscn`)
+- [x] Grey-box Chawl Lane (`scenes/world/chawl_lane.tscn`)
+- [x] Third-person Ravi controller (`scenes/player/ravi.tscn`)
+- [x] Anti-clipping follow camera (`scenes/player/follow_camera.tscn`)
+- [x] Multi-touch virtual joystick, look-drag, action buttons, and debug FPS/frame-time HUD (`scenes/ui/mobile_hud.tscn`)
+- [ ] Confirm M1 controls, camera anti-clipping, and 30+ FPS on real phone
