@@ -1,15 +1,18 @@
 extends Node3D
 
+const Area1District = preload("res://scripts/world/area1_district.gd")
+
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
 @onready var mobile_hud: CanvasLayer = $MobileHUD
-@onready var spawn_point: Marker3D = $ChawlLane/SpawnPoint
+@onready var area1: Area1District = $Area1District
 
 var _active_vehicle: RaycastVehicle = null
 
 
 func _ready() -> void:
-	ravi.global_position = spawn_point.global_position
+	ravi.global_position = area1.get_spawn_point()
+	area1.set_focus_target(ravi)
 	follow_camera.set_target(ravi)
 
 	mobile_hud.move_input_changed.connect(ravi.set_move_input)
@@ -94,6 +97,7 @@ func _enter_vehicle(vehicle: RaycastVehicle) -> void:
 	ravi.process_mode = Node.PROCESS_MODE_DISABLED
 
 	vehicle.set_occupied(true)
+	area1.set_focus_target(vehicle)
 	follow_camera.set_target(vehicle)
 	follow_camera.set_vehicle_mode(true)
 	mobile_hud.set_driving_mode(true)
@@ -113,7 +117,7 @@ func _exit_active_vehicle() -> void:
 	ravi.process_mode = Node.PROCESS_MODE_INHERIT
 	ravi.set_physics_process(true)
 	ravi.visible = true
-
+	area1.set_focus_target(ravi)
 	follow_camera.set_target(ravi)
 	follow_camera.set_vehicle_mode(false)
 	mobile_hud.set_driving_mode(false)

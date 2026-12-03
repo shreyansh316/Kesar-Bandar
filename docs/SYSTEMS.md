@@ -34,3 +34,8 @@
 - **What it does:** Automated 8-stage physics & gameplay test (rest stability, straight acceleration, tight turn + handbrake, 0.2m curb hit, ramp jump/landing, wall crash signal, overturned auto-right, safe exit near wall).
 - **How to use:** Run headless: `.\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . res://scenes/tests/taxi_test_course.tscn`.
 - **Known limits:** Tests physics/audio signals headlessly; touch UI and chase camera feel are verified on phone.
+
+## 8. Area 1 District Grey-Box (`scenes/world/area1_district.tscn`, `scripts/world/area1_district.gd`)
+- **What it does:** 1.5 km × 1.5 km bounded district containing Chawl Lane, Market Gali, Seafront (with ocean + hoarding + ramp), Station Road (with animated local train), and Rajhans Talkies. Bakes a 390-polygon `NavigationMesh` around static colliders and toggles distant district chunk visibility (`chunk_active_radius = 360m`) + `visibility_range_end = 180m` for mobile 30+ FPS.
+- **How to use:** Call `get_spawn_point()`, `get_district_markers()`, and `set_focus_target(node)`.
+- **Known limits:** Grey-box geometry; Indian art pass happens in Phase 13.

@@ -33,4 +33,8 @@
 - [ ] Verify Phase 4 vehicles on phone
 
 ## Phase 5: World Area 1 Grey-Box
-- [ ] 1.5 km × 1.5 km district (Chawl Lane, Market Gali, Seafront, Station Road, Rajhans Talkies) + NavMesh + culling
+- [x] 1.5 km × 1.5 km district (Chawl Lane, Market Gali, Seafront, Station Road, Rajhans Talkies) + NavMesh (390 polys) + culling
+- [ ] Verify Phase 5 Area 1 FPS & collisions on phone
+
+## Phase 6: Pedestrians
+- [ ] `NavigationAgent3D` NPCs, state machine, reactions, pooling, quality cap
