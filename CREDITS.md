@@ -1,0 +1,9 @@
+# Credits & Asset Licenses — Kesar Bandar
+
+Every external, procedural, or AI-generated asset used in this project must be recorded here with its source, date, and license before shipping.
+
+## Engine & Tools
+- **Godot Engine 4.7.2-stable** — MIT License (https://godotengine.org/license)
+
+## Assets
+- `assets/textures/icon.png` — Procedural 512×512 M0 placeholder app icon generated via Python script (original project asset, MIT/project-owned).
