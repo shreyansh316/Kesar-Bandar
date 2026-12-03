@@ -8,12 +8,12 @@
 - [x] Install OpenJDK 17 and Android SDK (cmdline-tools, platform-tools, build-tools, android-35)
 - [x] Generate `debug.keystore` and configure Godot Editor Settings (Android SDK & JDK 17 paths)
 - [x] Export debug APK (`build/kesar-bandar-m0-debug.apk`)
-- [ ] Confirm debug APK installs & runs on a real Android phone
+- [x] Confirm debug APK installs & runs on a real Android phone
 - [x] Initialize Git repository (`main` + `origin` remote) and make first commit
 - [ ] Push `main` to GitHub (`https://github.com/shreyansh316/Kesar-Bandar.git`)
 
-## M1: Grey-box & Player (Blocked until M0 APK runs on phone)
-- [ ] Grey-box Chawl Lane
-- [ ] Third-person player controller (walk, run, jump)
-- [ ] Touch-friendly follow camera
-- [ ] Virtual joystick & action buttons
+## M1: Grey-box & Player
+- [ ] Grey-box Chawl Lane (`scenes/world/chawl_lane.tscn`)
+- [ ] Third-person Ravi controller (`scenes/player/ravi.tscn`)
+- [ ] Anti-clipping follow camera (`scenes/player/follow_camera.tscn`)
+- [ ] Multi-touch virtual joystick, look-drag, action buttons, and debug FPS/frame-time HUD (`scenes/ui/mobile_hud.tscn`)
