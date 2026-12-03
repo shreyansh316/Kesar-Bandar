@@ -29,4 +29,8 @@
 - [ ] Verify Phase 3 Taxi & Auto-Rickshaw on phone
 
 ## Phase 4: More Vehicles
-- [ ] Motorcycle, Scooter, Painted Truck, Local Bus, Cycle Rickshaw (`VehicleStats` + scenes + scripted test courses)
+- [x] Motorcycle, Scooter, Painted Truck, Local Bus, Cycle Rickshaw (`VehicleStats` + scenes + 40/40 scripted test checks)
+- [ ] Verify Phase 4 vehicles on phone
+
+## Phase 5: World Area 1 Grey-Box
+- [ ] 1.5 km × 1.5 km district (Chawl Lane, Market Gali, Seafront, Station Road, Rajhans Talkies) + NavMesh + culling

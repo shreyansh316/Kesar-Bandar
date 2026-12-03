@@ -1,0 +1,126 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/raycast_vehicle.gd" id="1_veh"]
+[ext_resource type="Resource" path="res://data/vehicles/truck_stats.tres" id="2_stats"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_loop.wav" id="3_eng"]
+[ext_resource type="AudioStream" path="res://assets/audio/skid_loop.wav" id="4_skid"]
+[ext_resource type="AudioStream" path="res://assets/audio/crash_hit.wav" id="5_crash"]
+[ext_resource type="AudioStream" path="res://assets/audio/horn_beep.wav" id="6_horn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(2.35, 1.4, 5.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cab"]
+size = Vector3(2.25, 1.45, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_saffron"]
+albedo_color = Color(0.95, 0.5, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cargo"]
+size = Vector3(2.35, 1.55, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.58, 0.34, 0.16, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tire"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[node name="Truck" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_veh")
+stats = ExtResource("2_stats")
+wheel_radius = 0.45
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Cab" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -1.95)
+mesh = SubResource("BoxMesh_cab")
+surface_material_override/0 = SubResource("StandardMaterial3D_saffron")
+
+[node name="CargoBed" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.95)
+mesh = SubResource("BoxMesh_cargo")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood")
+
+[node name="WheelMeshFL" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.45, -1.95)
+
+[node name="Tire" type="MeshInstance3D" parent="Visual/WheelMeshFL"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelMeshFR" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.45, -1.95)
+
+[node name="Tire" type="MeshInstance3D" parent="Visual/WheelMeshFR"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelMeshRL" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.45, 1.85)
+
+[node name="Tire" type="MeshInstance3D" parent="Visual/WheelMeshRL"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelMeshRR" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.45, 1.85)
+
+[node name="Tire" type="MeshInstance3D" parent="Visual/WheelMeshRR"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
+[node name="Wheels" type="Node3D" parent="."]
+
+[node name="WheelFL" type="RayCast3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.56, -1.95)
+target_position = Vector3(0, -0.97, 0)
+collision_mask = 1
+
+[node name="WheelFR" type="RayCast3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.56, -1.95)
+target_position = Vector3(0, -0.97, 0)
+collision_mask = 1
+
+[node name="WheelRL" type="RayCast3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.56, 1.85)
+target_position = Vector3(0, -0.97, 0)
+collision_mask = 1
+
+[node name="WheelRR" type="RayCast3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.56, 1.85)
+target_position = Vector3(0, -0.97, 0)
+collision_mask = 1
+
+[node name="Audio" type="Node3D" parent="."]
+
+[node name="EnginePlayer" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("3_eng")
+volume_db = -8.0
+
+[node name="SkidPlayer" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("4_skid")
+volume_db = -6.0
+
+[node name="CrashPlayer" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("5_crash")
+volume_db = -2.0
+
+[node name="HornPlayer" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("6_horn")
+volume_db = -4.0

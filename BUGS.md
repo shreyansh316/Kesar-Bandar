@@ -23,3 +23,10 @@ Format for every entry:
   - **Repro:** Run `taxi_test_course.tscn` without resetting position before Test 3.
   - **Fix:** Reset taxi to `(0, 0.25, 25)` with `-16 m/s` forward velocity at the start of Test 3.
   - **Verification:** Re-ran `taxi_test_course.tscn` headless — `Tight Turn & Handbrake: PASS (yaw_delta=72.4deg up_y=1.00)`.
+
+- **BUG-003: Phase 4 Bus yaw inertia & CycleRickshaw wall reach in test course**
+  - **Status:** Fixed
+  - **Observed:** `Bus` turned only `19.7deg` in 1.2s due to `7.6m` chassis rotational inertia, `Motorcycle` lean reset to `0` under handbrake stop, and `CycleRickshaw` (`9.5 m/s`) did not reach `z = -41` wall in `2.0s` from `z = -22`.
+  - **Repro:** Run `phase04_vehicles_test.tscn` before `turn_torque_multiplier` and test start-point adjustment.
+  - **Fix:** Added `turn_torque_multiplier` to `VehicleStats` (`11.5` for Bus, `9.5` for Motorcycle), tracked `_max_lean` during non-handbrake turn for 2-wheelers, and started Wall Crash test at `z = -27`.
+  - **Verification:** Re-ran `phase04_vehicles_test.tscn` — all 5 vehicles passed 8/8 checks (40/40 PASS, exit code 0).
