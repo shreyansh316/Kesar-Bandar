@@ -17,4 +17,12 @@
 - [x] Third-person Ravi controller (`scenes/player/ravi.tscn`)
 - [x] Anti-clipping follow camera (`scenes/player/follow_camera.tscn`)
 - [x] Multi-touch virtual joystick, look-drag, action buttons, and debug FPS/frame-time HUD (`scenes/ui/mobile_hud.tscn`)
-- [ ] Confirm M1 controls, camera anti-clipping, and 30+ FPS on real phone
+- [x] Confirm M1 controls, camera anti-clipping, and 30+ FPS on real phone
+
+## M2: Vehicles (Taxi First)
+- [ ] Write `VehicleBody3D` vs Custom Raycast Vehicle physics note
+- [ ] Create `VehicleStats` Resource and `taxi_stats.tres`
+- [ ] Build Kaali-Peeli Taxi (`scenes/vehicles/taxi.tscn`) with enter/exit, auto-right, and audio
+- [ ] Add Driving HUD mode + chase camera vehicle mode
+- [ ] Build & pass scripted `taxi_test_course.tscn`
+- [ ] Export taxi debug APK and verify on phone
