@@ -18,7 +18,7 @@
 - **Phase 12:** Missions 4–8 + side activities (Food Stall, Stunt Jump, Cricket, Taxi Run, Street Race) + QA skip, `build/kesar-bandar-p12-debug.apk`.
 - **Phase 13:** Stylized 1992 Indian art pass (<=512px textures, truck art, hoardings, signboards, wires, tanks, puddles), `build/kesar-bandar-p13-debug.apk`.
 - **Phase 14:** `AudioManager` (5 buses + fictional radio), `WeatherAtmosphere` (day/night + monsoon rain), `build/kesar-bandar-p14-debug.apk`.
-- **Phase 15:** `GameMenus` (Pause/Settings: quality, subtitles, volume sliders), persistent save/load, `docs/PERF.md`, `docs/RELEASE_CHECKLIST.md`, 1800-tick soak check, `build/kesar-bandar-p15-debug.apk`.
+- **Phase 15:** `GameMenus` (Pause/Settings: quality, subtitles, volume sliders), persistent save/load, [docs/PERF.md](docs/PERF.md), [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md), [KNOWN_WEAKNESSES.md](../KNOWN_WEAKNESSES.md), 10-min (36,000-tick) simulated soak pass (`33.25 MB -> 33.22 MB`, `0` orphans), `build/kesar-bandar-p15-debug.apk`.
 
 ## UNTESTED on Phone (Pending User Hardware Verification)
 - **Touch Feel:** Vehicle steering/pedals, `WPN`/`MENU` button reachability, auto-aim cone feel.

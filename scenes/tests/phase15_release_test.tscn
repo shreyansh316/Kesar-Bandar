@@ -1,10 +1,27 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/tests/phase15_release_test.gd" id="1_test"]
 [ext_resource type="Script" path="res://scripts/ui/game_menus.gd" id="2_menu"]
+[ext_resource type="PackedScene" path="res://scenes/world/area1_district.tscn" id="3_area"]
+[ext_resource type="Script" path="res://scripts/npcs/pedestrian_manager.gd" id="4_ped"]
+[ext_resource type="Script" path="res://scripts/vehicles/traffic_manager.gd" id="5_trf"]
+[ext_resource type="Script" path="res://scripts/police/wanted_manager.gd" id="6_pol"]
 
 [node name="Phase15ReleaseTest" type="Node3D"]
 script = ExtResource("1_test")
+
+[node name="Area1District" parent="." instance=ExtResource("3_area")]
+
+[node name="PedestrianManager" type="Node3D" parent="."]
+script = ExtResource("4_ped")
+
+[node name="TrafficManager" type="Node3D" parent="."]
+script = ExtResource("5_trf")
+
+[node name="WantedManager" type="Node3D" parent="."]
+script = ExtResource("6_pol")
+
+[node name="FocusTarget" type="Marker3D" parent="."]
 
 [node name="GameMenus" type="CanvasLayer" parent="."]
 script = ExtResource("2_menu")
