@@ -36,56 +36,63 @@
     {
       "id": "m04_auto_chase",
       "title": "Auto Chase",
+      "intro_sequence": "m04_intro",
       "start_pos": [146.0, 0.1, -55.0],
       "reward_money": 800,
       "time_limit": 75.0,
       "objectives": [
-        {"type": "reach", "pos": [160.0, 0.1, -140.0], "radius": 7.0, "prompt": "Chase the thief's auto north out of Market Gali"},
-        {"type": "reach", "pos": [170.0, 0.1, -205.0], "radius": 7.0, "prompt": "Corner the auto near Rajhans Talkies"}
+        {"type": "chase", "start": [150.0, 0.1, -75.0], "pos": [160.0, 0.1, -140.0], "speed": 9.0, "escape_dist": 95.0, "radius": 8.0, "prompt": "Chase the thief's auto north out of Market Gali"},
+        {"type": "reach", "pos": [170.0, 0.1, -205.0], "radius": 7.0, "checkpoint": true, "prompt": "Corner the auto near Rajhans Talkies"}
       ]
     },
     {
       "id": "m05_cassette_run",
       "title": "Cassette Run",
+      "intro_sequence": "m05_intro",
       "start_pos": [148.0, 0.1, -36.0],
       "reward_money": 950,
       "time_limit": 90.0,
+      "wanted_pressure": 1,
       "objectives": [
         {"type": "reach", "pos": [-220.0, 0.1, -20.0], "radius": 7.0, "prompt": "Deliver Meena's cassettes to Seafront hawkers"},
-        {"type": "reach", "pos": [0.0, 0.1, 10.0], "radius": 6.0, "prompt": "Return safely to Chawl Lane"}
+        {"type": "reach", "pos": [0.0, 0.1, 10.0], "radius": 6.0, "checkpoint": true, "prompt": "Return safely to Chawl Lane"}
       ]
     },
     {
       "id": "m06_cricket_night",
       "title": "Cricket Night",
+      "intro_sequence": "m06_intro",
       "start_pos": [20.0, 0.1, -120.0],
       "reward_money": 1100,
       "time_limit": 0.0,
       "objectives": [
-        {"type": "reach", "pos": [45.0, 0.1, -150.0], "radius": 5.5, "prompt": "Guard Pandit's betting den entrance"},
-        {"type": "reach", "pos": [55.0, 0.1, -165.0], "radius": 5.5, "prompt": "Drive off Dattu's enforcers"}
+        {"type": "survive", "pos": [45.0, 0.1, -150.0], "radius": 10.0, "duration": 4.0, "prompt": "Guard Pandit's betting den entrance"},
+        {"type": "reach", "pos": [55.0, 0.1, -165.0], "radius": 5.5, "checkpoint": true, "prompt": "Drive off Dattu's enforcers"}
       ]
     },
     {
       "id": "m07_poster_wall",
       "title": "Poster Wall",
+      "intro_sequence": "m07_intro",
       "start_pos": [-216.0, 0.1, 5.0],
       "reward_money": 1250,
       "time_limit": 80.0,
       "objectives": [
-        {"type": "reach", "pos": [-208.0, 0.1, -40.0], "radius": 6.0, "prompt": "Sabotage rival film hoarding at Seafront"},
-        {"type": "reach", "pos": [170.0, 0.1, -210.0], "radius": 7.0, "prompt": "Reach Rajhans Talkies before premiere"}
+        {"type": "sabotage", "pos": [-208.0, 0.1, -40.0], "radius": 6.0, "hold_time": 1.2, "prompt": "Sabotage rival film hoarding at Seafront"},
+        {"type": "reach", "pos": [170.0, 0.1, -210.0], "radius": 7.0, "checkpoint": true, "prompt": "Reach Rajhans Talkies before premiere"}
       ]
     },
     {
       "id": "m08_station_showdown",
       "title": "Station Showdown",
+      "intro_sequence": "m08_intro",
       "start_pos": [0.0, 0.1, -220.0],
       "reward_money": 2000,
       "time_limit": 0.0,
+      "wanted_pressure": 2,
       "objectives": [
-        {"type": "reach", "pos": [0.0, 0.1, -265.0], "radius": 6.0, "prompt": "Push onto Kesar Bandar Station platform"},
-        {"type": "reach", "pos": [45.0, 0.1, -268.0], "radius": 6.0, "prompt": "Stop Dattu's escape train"}
+        {"type": "survive", "pos": [0.0, 0.1, -265.0], "radius": 10.0, "duration": 3.5, "prompt": "Hold Kesar Bandar Station platform"},
+        {"type": "sabotage", "pos": [45.0, 0.1, -268.0], "radius": 6.0, "hold_time": 1.2, "checkpoint": true, "prompt": "Stop Dattu's escape train"}
       ]
     },
     {

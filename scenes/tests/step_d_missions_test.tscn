@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/step_d_missions_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="2_mm"]
+[ext_resource type="Script" path="res://scripts/ui/dialogue_manager.gd" id="3_dm"]
+
+[node name="StepDMissionsTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="MissionManager" type="Node3D" parent="."]
+script = ExtResource("2_mm")
+
+[node name="DialogueManager" type="CanvasLayer" parent="."]
+script = ExtResource("3_dm")
+
+[node name="BotPlayer" type="Marker3D" parent="."]

@@ -25,6 +25,124 @@
         "emotion": "focused",
         "voice_id": "m01_meena_01"
       }
+    ],
+    "m02_intro": [
+      {
+        "line_id": "m02_salim_01",
+        "speaker": "Salim",
+        "hinglish": "Market Gali mein ek Seth ko Station Road jaana hai, meter chalu rakho.",
+        "english": "A merchant at Market Gali needs a ride to Station Road, keep the meter running.",
+        "emotion": "casual",
+        "voice_id": "m02_salim_01"
+      },
+      {
+        "line_id": "m02_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Chalo, Kaali-Peeli ka engine garam karte hain.",
+        "english": "Alright, let's warm up the Kaali-Peeli's engine.",
+        "emotion": "confident",
+        "voice_id": "m02_ravi_01"
+      }
+    ],
+    "m03_intro": [
+      {
+        "line_id": "m03_pandit_01",
+        "speaker": "Pandit",
+        "hinglish": "Dattu ke ladke hafta vasoolne aaye the, dukandaar dare hue hain.",
+        "english": "Dattu's boys came for extortion money, the shopkeepers are scared.",
+        "emotion": "tense",
+        "voice_id": "m03_pandit_01"
+      },
+      {
+        "line_id": "m03_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Main dekhta hoon kaun mana kar raha hai aur kaun dara raha hai.",
+        "english": "I'll see who's refusing and who's doing the intimidating.",
+        "emotion": "firm",
+        "voice_id": "m03_ravi_01"
+      }
+    ],
+    "m04_intro": [
+      {
+        "line_id": "m04_meena_01",
+        "speaker": "Meena",
+        "hinglish": "Woh chor meri dukaan ka cash box leke auto mein bhaag raha hai!",
+        "english": "That thief is fleeing in an auto-rickshaw with my shop's cash box!",
+        "emotion": "urgent",
+        "voice_id": "m04_meena_01"
+      },
+      {
+        "line_id": "m04_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Rajhans Talkies se pehle uss auto ko gher lunga!",
+        "english": "I'll corner that auto before it reaches Rajhans Talkies!",
+        "emotion": "determined",
+        "voice_id": "m04_ravi_01"
+      }
+    ],
+    "m05_intro": [
+      {
+        "line_id": "m05_meena_01",
+        "speaker": "Meena",
+        "hinglish": "Nayi film ke cassette Seafront tak pahunchane hain, police naaka laga hai.",
+        "english": "Get these new film cassettes to Seafront, police checkpoints are up.",
+        "emotion": "cautious",
+        "voice_id": "m05_meena_01"
+      },
+      {
+        "line_id": "m05_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Galiyon se nikal jaunga, chinta mat karo.",
+        "english": "I'll slip through the back lanes, don't worry.",
+        "emotion": "calm",
+        "voice_id": "m05_ravi_01"
+      }
+    ],
+    "m06_intro": [
+      {
+        "line_id": "m06_pandit_01",
+        "speaker": "Pandit",
+        "hinglish": "Aaj match ki raat Dattu ke gunde yahan hamla karne wale hain!",
+        "english": "Tonight during the match, Dattu's goons are planning to hit this spot!",
+        "emotion": "alarmed",
+        "voice_id": "m06_pandit_01"
+      },
+      {
+        "line_id": "m06_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Darwaza sambhalo, main inko bahar hi rokta hoon.",
+        "english": "Watch the door, I'll hold them off right here.",
+        "emotion": "fierce",
+        "voice_id": "m06_ravi_01"
+      }
+    ],
+    "m07_intro": [
+      {
+        "line_id": "m07_salim_01",
+        "speaker": "Salim",
+        "hinglish": "Seafront ka hoarding gira do aur premiere se pehle Talkies pahuncho!",
+        "english": "Take down the rival hoarding at Seafront and reach the Talkies before premiere!",
+        "emotion": "excited",
+        "voice_id": "m07_salim_01"
+      }
+    ],
+    "m08_intro": [
+      {
+        "line_id": "m08_dattu_01",
+        "speaker": "Inspector Sawant",
+        "hinglish": "Dattu Station Road se aakhri train pakadne wala hai, Ravi!",
+        "english": "Dattu is about to catch the last train from Station Road, Ravi!",
+        "emotion": "urgent",
+        "voice_id": "m08_dattu_01"
+      },
+      {
+        "line_id": "m08_ravi_01",
+        "speaker": "Ravi Kadam",
+        "hinglish": "Aaj Kesar Bandar ka hisaab yahin khatam hoga.",
+        "english": "Today Kesar Bandar's score gets settled right here.",
+        "emotion": "determined",
+        "voice_id": "m08_ravi_01"
+      }
     ]
   }
 }
