@@ -4,7 +4,7 @@ extends CharacterBody3D
 signal died(ped: Node3D)
 
 enum State { IDLE, WALK, RUN, REACT, TALK, FLEE, DEAD }
-enum BehaviorRole { STROLLER, CHAI_STALL, BARGAINING, CHATTING_PAIR }
+enum BehaviorRole { STROLLER, CHAI_STALL, BARGAINING, CHATTING_PAIR, HAWKER }
 
 @export var walk_speed: float = 1.9
 @export var run_speed: float = 4.4
@@ -15,6 +15,8 @@ enum BehaviorRole { STROLLER, CHAI_STALL, BARGAINING, CHATTING_PAIR }
 @onready var torso_mesh: MeshInstance3D = $Visual/Torso
 @onready var left_leg: Node3D = $Visual/LeftLeg
 @onready var right_leg: Node3D = $Visual/RightLeg
+@onready var left_arm: Node3D = $Visual/LeftArm
+@onready var right_arm: Node3D = $Visual/RightArm
 @onready var col_shape: CollisionShape3D = $CollisionShape3D
 
 var state: State = State.IDLE
@@ -37,6 +39,9 @@ const SHIRT_COLORS: Array[Color] = [
 	Color(0.85, 0.78, 0.25, 1.0),
 	Color(0.78, 0.24, 0.34, 1.0),
 	Color(0.92, 0.9, 0.84, 1.0),
+	Color(0.26, 0.34, 0.68, 1.0),
+	Color(0.36, 0.54, 0.28, 1.0),
+	Color(0.86, 0.42, 0.48, 1.0),
 ]
 
 
@@ -187,6 +192,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		left_leg.rotation.x = 0.0
 		right_leg.rotation.x = 0.0
+	if state == State.REACT or state == State.FLEE:
+		left_arm.rotation.x = -1.55
+		right_arm.rotation.x = -1.55
+	else:
+		left_arm.rotation.x = -left_leg.rotation.x * 0.65
+		right_arm.rotation.x = -right_leg.rotation.x * 0.65
 
 
 func _on_nav_velocity_computed(safe_velocity: Vector3) -> void:

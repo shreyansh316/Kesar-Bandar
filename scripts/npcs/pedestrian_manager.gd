@@ -83,12 +83,25 @@ func _process(delta: float) -> void:
 func _try_spawn_one(focus_pos: Vector3, nav_map: RID) -> bool:
 	for ped: Pedestrian in _pool:
 		if not ped.is_pooled_active:
-			var angle: float = randf_range(0.0, TAU)
-			var dist: float = randf_range(spawn_min_dist, spawn_max_dist)
-			var raw: Vector3 = focus_pos + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
-			var nav_pos: Vector3 = NavigationServer3D.map_get_closest_point(nav_map, raw)
-			var role_idx: int = randi() % 4
-			ped.activate(nav_pos, randi() % 5, role_idx as Pedestrian.BehaviorRole)
+			var nav_pos: Vector3 = Vector3.ZERO
+			var found_clear: bool = false
+			for _attempt: int in range(6):
+				var angle: float = randf_range(0.0, TAU)
+				var dist: float = randf_range(spawn_min_dist, spawn_max_dist)
+				var raw: Vector3 = focus_pos + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
+				nav_pos = NavigationServer3D.map_get_closest_point(nav_map, raw)
+				var too_close: bool = false
+				for other: Pedestrian in _pool:
+					if other.is_pooled_active and other.global_position.distance_squared_to(nav_pos) < 4.0:
+						too_close = true
+						break
+				if not too_close:
+					found_clear = true
+					break
+			if not found_clear and nav_pos == Vector3.ZERO:
+				nav_pos = NavigationServer3D.map_get_closest_point(nav_map, focus_pos + Vector3(spawn_min_dist, 0.0, 0.0))
+			var role_idx: int = randi() % 5
+			ped.activate(nav_pos, randi() % 16, role_idx as Pedestrian.BehaviorRole)
 			return true
 	return false
 

@@ -1,6 +1,6 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Improvement Run — Step D Complete → Starting Step E (NPC & Character Polish)
+**Current Phase:** Improvement Run — Step E Complete → Starting Step F (Audio & Voice)
 **Branch:** `auto-build` (never push to `main`)
 
 ## Completed Phases (Headless Regression Passed — 0 Errors, 0 Warnings)
@@ -23,6 +23,7 @@
 - **Step B (Driving Feel & Controls):** Per-vehicle turning-circle & slide-recovery tuning, `Auto-Steer Assist`, 3 adversarial driving tests, `build/kesar-bandar-stepB-debug.apk`.
 - **Step C (Visual Quality):** Articulated limbs + walk/idle animation for Ravi & pedestrians, taxi roof sign/windshield, district balconies/awnings/lamps/palms, Rajhans Talkies night marquee `OmniLight3D`, distinct Day/Evening/Night sky/fog, fixed ocean bleed (`x=-992`) and laundry solid materials, 15 Vulkan screenshots (`DrawCalls=87`, `Primitives=11012`), `build/kesar-bandar-stepC-debug.apk`.
 - **Step D (Missions & Story):** Upgraded Missions 4–8 (`chase`, `wanted_pressure`, `survive`, `sabotage`), added Hinglish+English intro dialogue for all 8 missions (`data/dialogue/intro_dialogue.json`), `retry_from_checkpoint()`, bot playthrough + 3 adversarial tests (`step_d_missions_test.tscn`), `build/kesar-bandar-stepD-debug.apk`.
+- **Step E (NPC & Character Polish):** Anti-clumping spawn validation in `PedestrianManager`, 8 shirt colors + `HAWKER` role + raised-arm panic reaction in `Pedestrian`, 5 distinct character presets & emotion animations in `NamedCharacter`, max-NPC (30) stress + 3 adversarial tests (`step_e_npc_test.tscn`), `build/kesar-bandar-stepE-debug.apk`.
 
 ## UNTESTED on Phone (Pending User Hardware Verification)
 - **Touch Feel:** Vehicle steering/pedals, `WPN`/`MENU` button reachability, auto-aim cone feel.
