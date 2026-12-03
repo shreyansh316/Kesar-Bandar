@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/phase11_dialogue_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://scripts/ui/dialogue_manager.gd" id="2_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/named_character.tscn" id="3_nc"]
+
+[node name="Phase11DialogueTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="DialogueManager" type="CanvasLayer" parent="."]
+script = ExtResource("2_dlg")
+
+[node name="Salim" parent="." instance=ExtResource("3_nc")]

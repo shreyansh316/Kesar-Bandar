@@ -1,0 +1,135 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area1_district.gd" id="1_area"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_coastal"]
+sky_top_color = Color(0.24, 0.45, 0.72, 1)
+sky_horizon_color = Color(0.92, 0.68, 0.45, 1)
+ground_bottom_color = Color(0.18, 0.16, 0.15, 1)
+ground_horizon_color = Color(0.75, 0.56, 0.39, 1)
+
+[sub_resource type="Sky" id="Sky_coastal"]
+sky_material = SubResource("ProceduralSkyMaterial_coastal")
+
+[sub_resource type="Environment" id="Environment_area1"]
+background_mode = 2
+sky = SubResource("Sky_coastal")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.86, 0.72, 0.56, 1)
+fog_density = 0.0045
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(1500, 1, 1500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(1500, 1, 1500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.32, 0.31, 0.29, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bound_ns"]
+size = Vector3(1500, 6, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bound_ew"]
+size = Vector3(4, 6, 1500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_train"]
+size = Vector3(42, 3.6, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_train"]
+albedo_color = Color(0.72, 0.22, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ocean"]
+albedo_color = Color(0.1, 0.34, 0.52, 1)
+
+[node name="Area1District" type="Node3D"]
+script = ExtResource("1_area")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_area1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 48, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+mesh = SubResource("BoxMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_ground")
+
+[node name="Roads" type="Node3D" parent="."]
+
+[node name="Bounds" type="Node3D" parent="."]
+
+[node name="North" type="StaticBody3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -748)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bounds/North"]
+shape = SubResource("BoxShape3D_bound_ns")
+
+[node name="South" type="StaticBody3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 748)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bounds/South"]
+shape = SubResource("BoxShape3D_bound_ns")
+
+[node name="West" type="StaticBody3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -242, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bounds/West"]
+shape = SubResource("BoxShape3D_bound_ew")
+
+[node name="East" type="StaticBody3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 748, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bounds/East"]
+shape = SubResource("BoxShape3D_bound_ew")
+
+[node name="OceanVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -992, -0.45, 0)
+mesh = SubResource("BoxMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_ocean")
+
+[node name="ZoneChawl" type="Node3D" parent="."]
+
+[node name="Marker" type="Marker3D" parent="ZoneChawl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SpawnPoint" type="Marker3D" parent="ZoneChawl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
+
+[node name="ZoneMarket" type="Node3D" parent="."]
+
+[node name="Marker" type="Marker3D" parent="ZoneMarket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 0, -40)
+
+[node name="ZoneSeafront" type="Node3D" parent="."]
+
+[node name="Marker" type="Marker3D" parent="ZoneSeafront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220, 0, 0)
+
+[node name="ZoneStation" type="Node3D" parent="."]
+
+[node name="Marker" type="Marker3D" parent="ZoneStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -240)
+
+[node name="LocalTrain" type="MeshInstance3D" parent="ZoneStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -278)
+mesh = SubResource("BoxMesh_train")
+surface_material_override/0 = SubResource("StandardMaterial3D_train")
+
+[node name="ZoneCinema" type="Node3D" parent="."]
+
+[node name="Marker" type="Marker3D" parent="ZoneCinema"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, -210)

@@ -17,3 +17,6 @@ extends Resource
 @export var anti_roll_stiffness: float = 12.0
 @export var center_of_mass_y: float = -0.35
 @export var auto_right_delay: float = 2.2
+@export var lean_angle_deg: float = 0.0
+@export var turn_torque_multiplier: float = 6.2
+@export var high_speed_steer_scale: float = 0.48

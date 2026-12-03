@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="VehicleStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+vehicle_name = "Vayu 150 Scooter"
+top_speed = 19.5
+reverse_speed = 4.5
+acceleration = 16.5
+brake_force = 24.0
+steering_angle_deg = 36.0
+steering_speed = 11.0
+lateral_grip = 9.8
+handbrake_grip = 3.0
+mass = 135.0
+suspension_rest_length = 0.34
+suspension_stiffness = 48.0
+suspension_damping = 9.0
+anti_roll_stiffness = 26.0
+center_of_mass_y = -0.34
+auto_right_delay = 1.8
+lean_angle_deg = 16.0
+turn_torque_multiplier = 8.8
+high_speed_steer_scale = 0.62

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="VehicleStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+vehicle_name = "Kesar Mahanagar Bus"
+top_speed = 17.5
+reverse_speed = 6.5
+acceleration = 12.5
+brake_force = 20.0
+steering_angle_deg = 26.0
+steering_speed = 6.0
+lateral_grip = 8.8
+handbrake_grip = 3.0
+mass = 5800.0
+suspension_rest_length = 0.52
+suspension_stiffness = 42.0
+suspension_damping = 8.5
+anti_roll_stiffness = 26.0
+center_of_mass_y = -0.18
+auto_right_delay = 2.8
+lean_angle_deg = 0.0
+turn_torque_multiplier = 16.5

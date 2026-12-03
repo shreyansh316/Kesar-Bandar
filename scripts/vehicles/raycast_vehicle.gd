@@ -17,6 +17,7 @@ signal crash_occurred(impact_speed: float)
 	$Visual/WheelMeshRL,
 	$Visual/WheelMeshRR
 ]
+@onready var visual_root: Node3D = $Visual
 @onready var engine_player: AudioStreamPlayer3D = $Audio/EnginePlayer
 @onready var skid_player: AudioStreamPlayer3D = $Audio/SkidPlayer
 @onready var crash_player: AudioStreamPlayer3D = $Audio/CrashPlayer
@@ -39,6 +40,7 @@ var _wheel_spin: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group("vehicles")
 	if stats == null:
 		stats = VehicleStats.new()
 
@@ -129,12 +131,6 @@ func _physics_process(delta: float) -> void:
 	if _crash_cooldown > 0.0:
 		_crash_cooldown -= delta
 
-	_current_steer = move_toward(
-		_current_steer,
-		_steer_input * deg_to_rad(stats.steering_angle_deg),
-		stats.steering_speed * delta
-	)
-
 	var grounded_count: int = 0
 	var compressions: Array[float] = [0.0, 0.0, 0.0, 0.0]
 	var up_dir: Vector3 = global_transform.basis.y.normalized()
@@ -171,6 +167,14 @@ func _physics_process(delta: float) -> void:
 	var forward_speed: float = linear_velocity.dot(forward)
 	var lateral_speed: float = linear_velocity.dot(right)
 
+	var speed_ratio: float = clampf(absf(forward_speed) / maxf(stats.top_speed, 1.0), 0.0, 1.0)
+	var steer_limit_scale: float = lerpf(1.0, stats.high_speed_steer_scale, speed_ratio * speed_ratio)
+	_current_steer = move_toward(
+		_current_steer,
+		_steer_input * deg_to_rad(stats.steering_angle_deg) * steer_limit_scale,
+		stats.steering_speed * delta
+	)
+
 	if grounded_count >= 2:
 		# Drive & brake
 		if _throttle_input > 0.01 and forward_speed < stats.top_speed:
@@ -184,16 +188,18 @@ func _physics_process(delta: float) -> void:
 		# Steering torque
 		var speed_factor: float = clampf(absf(forward_speed) / 4.5, 0.0, 1.0)
 		var dir_sign: float = 1.0 if forward_speed >= -0.2 else -1.0
-		var yaw_torque: float = -_current_steer * dir_sign * speed_factor * mass * 6.2
+		var yaw_torque: float = -_current_steer * dir_sign * speed_factor * mass * stats.turn_torque_multiplier
 		apply_torque(Vector3.UP * yaw_torque)
 
 		# Lateral grip (handbrake lowers grip for arcade slides)
 		var grip: float = stats.handbrake_grip if _handbrake else stats.lateral_grip
 		apply_central_force(-right * (lateral_speed * grip * mass))
 
-		# Handbrake longitudinal drag
+		# Handbrake longitudinal drag & clean slide recovery damping
 		if _handbrake and absf(forward_speed) > 0.4:
 			apply_central_force(-forward * (signf(forward_speed) * stats.brake_force * 0.45 * mass))
+		if absf(_steer_input) < 0.05 and absf(angular_velocity.y) > 0.05:
+			angular_velocity.y = move_toward(angular_velocity.y, 0.0, 4.5 * delta)
 
 		# Rest stability: eliminate micro-jitter when parked
 		if _throttle_input < 0.01 and _brake_input < 0.01 and linear_velocity.length() < 0.25 and angular_velocity.length() < 0.25:
@@ -207,6 +213,11 @@ func _physics_process(delta: float) -> void:
 	_wheel_spin += (forward_speed / maxf(wheel_radius, 0.1)) * delta
 	for m: Node3D in wheel_meshes:
 		m.rotation.x = -_wheel_spin
+
+	if stats.lean_angle_deg > 0.01:
+		var lean_factor: float = clampf(absf(forward_speed) / 8.0, 0.0, 1.0)
+		var target_lean: float = -_steer_input * deg_to_rad(stats.lean_angle_deg) * lean_factor
+		visual_root.rotation.z = lerpf(visual_root.rotation.z, target_lean, clampf(8.0 * delta, 0.0, 1.0))
 
 	_update_auto_right(delta)
 	_update_audio(grounded_count, absf(forward_speed), absf(lateral_speed))

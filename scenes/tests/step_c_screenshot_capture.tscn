@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/step_c_screenshot_capture.gd" id="1_cap"]
+[ext_resource type="PackedScene" path="res://scenes/world/area1_district.tscn" id="2_area"]
+[ext_resource type="Script" path="res://scripts/world/weather_atmosphere.gd" id="3_wx"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/taxi.tscn" id="4_taxi"]
+
+[node name="StepCScreenshotCapture" type="Node3D"]
+script = ExtResource("1_cap")
+
+[node name="Area1District" parent="." instance=ExtResource("2_area")]
+
+[node name="WeatherAtmosphere" type="Node3D" parent="."]
+script = ExtResource("3_wx")
+sun_light_path = NodePath("../Area1District/SunLight")
+world_env_path = NodePath("../Area1District/WorldEnvironment")
+
+[node name="Taxi" parent="." instance=ExtResource("4_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.25, 6.0)
+
+[node name="FocusMarker" type="Marker3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 68.0
+far = 260.0
