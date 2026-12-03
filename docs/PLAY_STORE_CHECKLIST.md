@@ -6,7 +6,7 @@ Based on Google Play Console documentation (checked December 2026).
 
 ## 1. Target API Level (CRITICAL)
 - **Google Play Requirement:** Since **August 31, 2026**, all new apps and app updates must target **Android 16 (API level 36)** or higher.
-- **Current Local Status:** Our local Android SDK currently has `platforms;android-35` and `build-tools;35.0.1` installed. Before uploading to Google Play Console, install `platforms;android-36` and `build-tools;36.0.0` (or latest) via `sdkmanager`, and set `gradle_build/target_sdk="36"` in `export_presets.cfg`.
+- **Current Local Status:** `platforms;android-36` and `build-tools;36.1.0` are installed in `%LOCALAPPDATA%\Android\Sdk`, and `gradle_build/target_sdk="36"` is configured in `export_presets.cfg` for both APK and AAB presets.
 
 ## 2. App Bundle & Signing
 - **Format:** `.aab` (Android App Bundle), `arm64-v8a` enabled (`preset.1` `"Android AAB"` in `export_presets.cfg`).

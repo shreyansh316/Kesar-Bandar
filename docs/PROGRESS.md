@@ -1,6 +1,6 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Improvement Run — Step F Complete → Starting Step G (Release Preparation)
+**Current Phase:** Improvement Run — All Steps A–G Complete (Ready for `main` merge & `v1.0.0` release)
 **Branch:** `auto-build` (never push to `main`)
 
 ## Completed Phases (Headless Regression Passed — 0 Errors, 0 Warnings)
@@ -25,6 +25,7 @@
 - **Step D (Missions & Story):** Upgraded Missions 4–8 (`chase`, `wanted_pressure`, `survive`, `sabotage`), added Hinglish+English intro dialogue for all 8 missions (`data/dialogue/intro_dialogue.json`), `retry_from_checkpoint()`, bot playthrough + 3 adversarial tests (`step_d_missions_test.tscn`), `build/kesar-bandar-stepD-debug.apk`.
 - **Step E (NPC & Character Polish):** Anti-clumping spawn validation in `PedestrianManager`, 8 shirt colors + `HAWKER` role + raised-arm panic reaction in `Pedestrian`, 5 distinct character presets & emotion animations in `NamedCharacter`, max-NPC (30) stress + 3 adversarial tests (`step_e_npc_test.tscn`), `build/kesar-bandar-stepE-debug.apk`.
 - **Step F (Audio & Voice):** Per-vehicle engine pitch profiles, surface footsteps, randomized crash SFX, `audit_missing_voice_files()` reporting all 16 missing `voice_id` `.ogg` files in `docs/VOICE.md`, `step_f_audio_test.tscn` + 3 adversarial tests, `build/kesar-bandar-stepF-debug.apk`.
+- **Step G (Release Preparation):** Configured `gradle_build/target_sdk="36"` (Android 16 API 36) with `platforms;android-36` + `build-tools;36.1.0`, built & verified signed test AAB `build/kesar-bandar-stepG-rc.aab` (27.13 MB) using temporary keystore (subsequently deleted, preset cleared), updated `docs/PLAY_STORE_CHECKLIST.md`, exported `build/kesar-bandar-stepG-debug.apk`.
 
 ## UNTESTED on Phone (Pending User Hardware Verification)
 - **Touch Feel:** Vehicle steering/pedals, `WPN`/`MENU` button reachability, auto-aim cone feel.
