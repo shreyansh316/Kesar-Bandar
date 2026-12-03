@@ -65,4 +65,8 @@
 - [ ] Verify Phase 12 missions & side activities on phone
 
 ## Phase 13: Art Pass (Indian Look)
-- [ ] Stylized textures (<=512px), film hoardings, signboards, truck art, clotheslines, wires, water tanks, puddles
+- [x] Stylized textures (<=512px), film hoardings, signboards, truck art, clotheslines, wires, water tanks, puddles
+- [ ] Verify Phase 13 visual look & FPS on phone
+
+## Phase 14: Audio, Weather & Atmosphere
+- [ ] Audio buses, fictional radio, ambient audio, day/night cycle, monsoon rain

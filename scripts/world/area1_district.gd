@@ -61,13 +61,17 @@ func _process(delta: float) -> void:
 
 
 func _build_district_geometry() -> void:
-	var mat_ochre: StandardMaterial3D = _make_mat(Color(0.82, 0.57, 0.32, 1.0))
-	var mat_teal: StandardMaterial3D = _make_mat(Color(0.26, 0.52, 0.54, 1.0))
-	var mat_terra: StandardMaterial3D = _make_mat(Color(0.74, 0.35, 0.26, 1.0))
+	var mat_ochre: StandardMaterial3D = _make_textured_mat("res://assets/textures/chawl_plaster.png", Color(0.95, 0.85, 0.72, 1.0), Vector3(3.0, 2.0, 1.0))
+	var mat_teal: StandardMaterial3D = _make_textured_mat("res://assets/textures/chawl_plaster.png", Color(0.55, 0.85, 0.85, 1.0), Vector3(3.0, 2.0, 1.0))
+	var mat_terra: StandardMaterial3D = _make_textured_mat("res://assets/textures/chawl_plaster.png", Color(0.92, 0.56, 0.45, 1.0), Vector3(3.0, 2.0, 1.0))
 	var mat_cream: StandardMaterial3D = _make_mat(Color(0.9, 0.85, 0.72, 1.0))
 	var mat_road: StandardMaterial3D = _make_mat(Color(0.19, 0.2, 0.22, 1.0))
 	var mat_sidewalk: StandardMaterial3D = _make_mat(Color(0.54, 0.51, 0.46, 1.0))
 	var mat_gold: StandardMaterial3D = _make_mat(Color(0.95, 0.72, 0.16, 1.0))
+	var mat_hoarding: StandardMaterial3D = _make_textured_mat("res://assets/textures/film_hoarding.png", Color.WHITE, Vector3(1.0, 1.0, 1.0))
+	var mat_tank: StandardMaterial3D = _make_mat(Color(0.08, 0.12, 0.18, 1.0))
+	var mat_wire: StandardMaterial3D = _make_mat(Color(0.08, 0.08, 0.09, 1.0))
+	var mat_puddle: StandardMaterial3D = _make_puddle_mat()
 
 	# Main arterial roads & junctions (visual strips on top of continuous ground)
 	var roads_node: Node3D = $Roads
@@ -84,6 +88,14 @@ func _build_district_geometry() -> void:
 	for z_off: float in [-38.0, -10.0, 18.0, 46.0]:
 		_add_static_box(chawl, Vector3(-18, 5, z_off), Vector3(12, 10, 22), mat_ochre)
 		_add_static_box(chawl, Vector3(18, 5, z_off), Vector3(12, 10, 22), mat_teal)
+		# Rooftop water tanks, clotheslines, overhead wires
+		_add_box_visual(chawl, Vector3(-16, 10.7, z_off), Vector3(1.8, 1.4, 1.8), mat_tank)
+		_add_box_visual(chawl, Vector3(16, 10.7, z_off), Vector3(1.8, 1.4, 1.8), mat_tank)
+		_add_box_visual(chawl, Vector3(0, 6.2, z_off), Vector3(24, 0.05, 0.05), mat_wire)
+		_add_box_visual(chawl, Vector3(-3, 5.7, z_off), Vector3(1.1, 0.9, 0.08), mat_gold)
+		_add_box_visual(chawl, Vector3(2, 5.7, z_off), Vector3(1.1, 0.9, 0.08), mat_terra)
+	_add_signboard(chawl, Vector3(-11.8, 3.2, 18.0), "RAMESH CHAI", 90.0)
+	_add_box_visual(chawl, Vector3(1.5, 0.03, 12.0), Vector3(4.5, 0.02, 4.5), mat_puddle)
 
 	# Market Gali (dense bazaar stalls + buildings)
 	var market: Node3D = $ZoneMarket
@@ -92,22 +104,29 @@ func _build_district_geometry() -> void:
 		_add_static_box(market, Vector3(144, 3.5, z_pos), Vector3(10, 7, 18), mat_terra)
 		_add_static_box(market, Vector3(176, 3.5, z_pos), Vector3(10, 7, 18), mat_ochre)
 		_add_static_box(market, Vector3(152, 1.1, z_pos + 6), Vector3(3.2, 2.2, 4.5), mat_gold)
+		_add_box_visual(market, Vector3(160, 5.8, z_pos), Vector3(22, 0.05, 0.05), mat_wire)
+	_add_signboard(market, Vector3(149.2, 3.4, -36.0), "MEENA VIDEO", 90.0)
+	_add_signboard(market, Vector3(170.8, 3.4, -60.0), "KESAR PROVISION", -90.0)
+	_add_box_visual(market, Vector3(160.0, 0.03, -45.0), Vector3(5.0, 0.02, 5.0), mat_puddle)
 
 	# Seafront (promenade wall, hoarding wall, stunt ramp)
 	var seafront: Node3D = $ZoneSeafront
 	_add_static_box(seafront, Vector3(-240, 0.6, 0), Vector3(3, 1.2, 640), mat_sidewalk)
-	_add_static_box(seafront, Vector3(-206, 4.0, -40), Vector3(1.5, 8.0, 28), mat_gold) # Film hoarding wall
+	_add_static_box(seafront, Vector3(-206, 4.0, -40), Vector3(1.5, 8.0, 28), mat_hoarding) # Film hoarding wall
+	_add_signboard(seafront, Vector3(-205.0, 5.0, -40.0), "RAJHANS: DHOOP CHAON", 90.0)
 	_add_ramp(seafront, Vector3(-220, 0.7, 50), Vector3(6, 0.4, 9), -15.0, mat_terra)
 
 	# Station Road (platform & station hall)
 	var station: Node3D = $ZoneStation
 	_add_static_box(station, Vector3(0, 0.6, -272), Vector3(120, 1.2, 12), mat_sidewalk)
 	_add_static_box(station, Vector3(0, 5.0, -286), Vector3(70, 10, 14), mat_cream)
+	_add_signboard(station, Vector3(0.0, 7.5, -278.5), "KESAR BANDAR JN", 0.0)
 
 	# Rajhans Talkies (cinema hall + marquee)
 	var cinema: Node3D = $ZoneCinema
 	_add_static_box(cinema, Vector3(185, 6.5, -210), Vector3(28, 13, 24), mat_terra)
 	_add_static_box(cinema, Vector3(170, 4.5, -210), Vector3(4, 1.8, 14), mat_gold)
+	_add_signboard(cinema, Vector3(167.8, 4.8, -210.0), "RAJHANS TALKIES", -90.0)
 
 
 func _bake_navmesh_if_needed() -> void:
@@ -134,6 +153,35 @@ func _make_mat(col: Color) -> StandardMaterial3D:
 	var m: StandardMaterial3D = StandardMaterial3D.new()
 	m.albedo_color = col
 	return m
+
+
+func _make_textured_mat(tex_path: String, tint: Color, uv_scale: Vector3) -> StandardMaterial3D:
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = tint
+	m.albedo_texture = load(tex_path) as Texture2D
+	m.uv1_scale = uv_scale
+	return m
+
+
+func _make_puddle_mat() -> StandardMaterial3D:
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/textures/monsoon_puddle.png") as Texture2D
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.08
+	m.metallic = 0.25
+	return m
+
+
+func _add_signboard(parent: Node3D, pos: Vector3, text_str: String, yaw_deg: float) -> void:
+	var lbl: Label3D = Label3D.new()
+	lbl.text = text_str
+	lbl.position = pos
+	lbl.rotation_degrees.y = yaw_deg
+	lbl.pixel_size = 0.015
+	lbl.modulate = Color(1.0, 0.9, 0.3, 1.0)
+	lbl.outline_modulate = Color(0.15, 0.05, 0.02, 1.0)
+	lbl.outline_size = 8
+	parent.add_child(lbl)
 
 
 func _add_box_visual(parent: Node3D, pos: Vector3, sz: Vector3, mat: Material) -> void:
