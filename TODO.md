@@ -37,4 +37,8 @@
 - [ ] Verify Phase 5 Area 1 FPS & collisions on phone
 
 ## Phase 6: Pedestrians
-- [ ] `NavigationAgent3D` NPCs, state machine, reactions, pooling, quality cap
+- [x] `NavigationAgent3D` NPCs, state machine, reactions, pooling, quality cap (12/20/30)
+- [ ] Verify Phase 6 pedestrian behavior & FPS on phone
+
+## Phase 7: Traffic
+- [ ] Lane-path traffic, yielding, honking, pooling, stuck-detection/respawn

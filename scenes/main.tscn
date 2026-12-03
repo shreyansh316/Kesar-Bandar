@@ -12,11 +12,15 @@
 [ext_resource type="PackedScene" path="res://scenes/vehicles/truck.tscn" id="10_truck"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/bus.tscn" id="11_bus"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/cycle_rickshaw.tscn" id="12_cycle"]
+[ext_resource type="Script" path="res://scripts/npcs/pedestrian_manager.gd" id="13_pedmgr"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
 [node name="Area1District" parent="." instance=ExtResource("2_area1")]
+
+[node name="PedestrianManager" type="Node3D" parent="."]
+script = ExtResource("13_pedmgr")
 
 [node name="Ravi" parent="." instance=ExtResource("3_ravi")]
 

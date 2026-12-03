@@ -39,3 +39,8 @@
 - **What it does:** 1.5 km × 1.5 km bounded district containing Chawl Lane, Market Gali, Seafront (with ocean + hoarding + ramp), Station Road (with animated local train), and Rajhans Talkies. Bakes a 390-polygon `NavigationMesh` around static colliders and toggles distant district chunk visibility (`chunk_active_radius = 360m`) + `visibility_range_end = 180m` for mobile 30+ FPS.
 - **How to use:** Call `get_spawn_point()`, `get_district_markers()`, and `set_focus_target(node)`.
 - **Known limits:** Grey-box geometry; Indian art pass happens in Phase 13.
+
+## 9. Pedestrians & Pooling (`scenes/npcs/pedestrian.tscn`, `scripts/npcs/pedestrian.gd`, `scripts/npcs/pedestrian_manager.gd`)
+- **What it does:** `NavigationAgent3D` pedestrians with 7 states (`IDLE`, `WALK`, `RUN`, `REACT`, `TALK`, `FLEE`, `DEAD`), 4 behavior roles (`STROLLER`, `CHAI_STALL`, `BARGAINING`, `CHATTING_PAIR`), stuck-detection recovery, crash/gunfire threat reactions, and distance-based pooling capped by quality (`12` / `20` / `30`).
+- **How to use:** Add `PedestrianManager` to the world, call `set_focus_target(node)`, `set_quality_cap()`, and `notify_threat(pos)`.
+- **Known limits:** Uses color-varied low-poly grey-box capsules/boxes; character art & animations are upgraded in Phases 11 & 13.
