@@ -9,6 +9,7 @@ signal jump_pressed
 signal sprint_changed(active: bool)
 signal action_pressed
 signal attack_pressed
+signal weapon_switch_pressed
 signal exit_vehicle_pressed
 signal horn_pressed
 signal camera_toggle_pressed
@@ -22,6 +23,7 @@ signal camera_toggle_pressed
 @onready var sprint_button: KesarTouchButton = $Buttons/SprintButton
 @onready var action_button: KesarTouchButton = $Buttons/ActionButton
 @onready var attack_button: KesarTouchButton = $Buttons/AttackButton
+@onready var weapon_button: KesarTouchButton = $Buttons/WeaponButton
 
 @onready var driving_controls: Control = $DrivingControls
 @onready var steer_left_btn: KesarTouchButton = $DrivingControls/SteerLeftButton
@@ -34,6 +36,7 @@ signal camera_toggle_pressed
 @onready var cam_btn: KesarTouchButton = $DrivingControls/CamButton
 
 @onready var perf_label: Label = $PerfLabel
+@onready var stats_label: Label = $StatsLabel
 @onready var feedback_label: Label = $FeedbackLabel
 
 var _look_touch_index: int = -1
@@ -49,6 +52,7 @@ func _ready() -> void:
 	sprint_button.released.connect(_on_sprint_released)
 	action_button.pressed.connect(_on_action_pressed)
 	attack_button.pressed.connect(_on_attack_pressed)
+	weapon_button.pressed.connect(func() -> void: weapon_switch_pressed.emit())
 
 	exit_btn.pressed.connect(func() -> void: exit_vehicle_pressed.emit())
 	horn_btn.pressed.connect(func() -> void: horn_pressed.emit())
@@ -124,6 +128,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		if drag_event.index == _look_touch_index:
 			look_dragged.emit(drag_event.relative)
 			get_viewport().set_input_as_handled()
+
+
+var _hp_text: String = "HP: 100"
+var _wpn_text: String = "Fists"
+
+
+func update_health(current: float, max_val: float) -> void:
+	_hp_text = "HP: %d/%d" % [int(current), int(max_val)]
+	_refresh_stats_label()
+
+
+func update_weapon(weapon_name: String, ammo: int, is_gun: bool) -> void:
+	_wpn_text = "%s (%d)" % [weapon_name, ammo] if is_gun else weapon_name
+	_refresh_stats_label()
+
+
+func _refresh_stats_label() -> void:
+	stats_label.text = "%s | %s" % [_hp_text, _wpn_text]
 
 
 func show_feedback(message: String) -> void:

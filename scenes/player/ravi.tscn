@@ -1,6 +1,8 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/ravi.gd" id="1_ravi"]
+[ext_resource type="AudioStream" path="res://assets/audio/gun_shot.wav" id="2_gun"]
+[ext_resource type="AudioStream" path="res://assets/audio/melee_hit.wav" id="3_melee"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ravi"]
 radius = 0.36
@@ -58,3 +60,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_skin")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.16)
 mesh = SubResource("BoxMesh_visor")
 surface_material_override/0 = SubResource("StandardMaterial3D_trousers")
+
+[node name="Audio" type="Node3D" parent="."]
+
+[node name="GunPlayer" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("2_gun")
+volume_db = -4.0
+
+[node name="MeleePlayer" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("3_melee")
+volume_db = -4.0

@@ -106,8 +106,11 @@ func _enter_state(new_state: State, duration: float) -> void:
 
 
 func _pick_new_walk_target() -> void:
-	var offset: Vector3 = Vector3(randf_range(-24.0, 24.0), 0.0, randf_range(-24.0, 24.0))
 	var nav_map: RID = get_world_3d().navigation_map
+	if NavigationServer3D.map_get_iteration_id(nav_map) == 0:
+		_enter_state(State.IDLE, 1.0)
+		return
+	var offset: Vector3 = Vector3(randf_range(-24.0, 24.0), 0.0, randf_range(-24.0, 24.0))
 	var target: Vector3 = NavigationServer3D.map_get_closest_point(nav_map, _roam_origin + offset)
 	nav_agent.target_position = target
 	_enter_state(State.WALK, randf_range(5.0, 10.0))

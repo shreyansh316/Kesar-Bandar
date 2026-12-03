@@ -49,3 +49,8 @@
 - **What it does:** Pooled `TrafficVehicle`s following Area 1 lane loops, using `FrontSensor` (`RayCast3D`) to yield/stop for obstacles and honk (`horn_beep.wav`), with a `4.5s` stuck-detection respawn rule to prevent deadlocks.
 - **How to use:** Add `TrafficManager` to the world and call `set_focus_target(node)`.
 - **Known limits:** Uses simplified `CharacterBody3D` movement for low CPU cost on budget phones; player vehicles remain full `RaycastVehicle`s.
+
+## 11. Combat & Weapons (`scripts/combat/weapon_data.gd`, `data/weapons/*.tres`, `scripts/player/ravi.gd`)
+- **What it does:** `WeaponData` Resource-driven inventory (`Fists`, `Cricket Bat`, `Country Pistol`, `Sawed Shotgun`), touch auto-aim assist (`60°` forward/camera cone), ammo tracking, `gunfire_fired` threat alerts, `WPN` HUD button, and Ravi health/death/respawn flow.
+- **How to use:** Tap `WPN` to cycle weapons, `ATK` to attack/shoot; call `take_damage()` / `heal()` / `respawn()`.
+- **Known limits:** Uses instant hitscan/cone auto-aim without projectile tracers yet.

@@ -45,4 +45,8 @@
 - [ ] Verify Phase 7 traffic & FPS on phone
 
 ## Phase 8: Combat
-- [ ] Melee + guns, touch auto-aim assist, health/damage, weapon switching, death/recovery
+- [x] Melee + guns, touch auto-aim assist, health/damage, weapon switching, death/recovery
+- [ ] Verify Phase 8 combat & auto-aim on phone
+
+## Phase 9: Police & Wanted System
+- [ ] 3 wanted levels, witnesses, foot/vehicle police, escape rules, busted/wasted flow

@@ -32,9 +32,15 @@ func _ready() -> void:
 	mobile_hud.sprint_changed.connect(ravi.set_sprint)
 	mobile_hud.action_pressed.connect(_on_action_pressed)
 	mobile_hud.attack_pressed.connect(ravi.trigger_attack)
+	mobile_hud.weapon_switch_pressed.connect(ravi.cycle_weapon)
 	mobile_hud.exit_vehicle_pressed.connect(_exit_active_vehicle)
 	mobile_hud.horn_pressed.connect(_on_horn_pressed)
 	mobile_hud.camera_toggle_pressed.connect(follow_camera.toggle_vehicle_distance)
+
+	ravi.health_changed.connect(mobile_hud.update_health)
+	ravi.weapon_changed.connect(mobile_hud.update_weapon)
+	ravi.gunfire_fired.connect(func(pos: Vector3) -> void: ped_mgr.notify_threat(pos))
+	ravi.died.connect(_on_ravi_died)
 
 
 func _physics_process(_delta: float) -> void:
@@ -142,3 +148,12 @@ func _exit_active_vehicle() -> void:
 func _on_horn_pressed() -> void:
 	if _active_vehicle != null:
 		_active_vehicle.honk()
+
+
+func _on_ravi_died() -> void:
+	mobile_hud.show_feedback("WASTED — RESPAWNING")
+	get_tree().create_timer(1.5).timeout.connect(func() -> void:
+		if _active_vehicle != null:
+			_exit_active_vehicle()
+		ravi.respawn(area1.get_spawn_point())
+	)
