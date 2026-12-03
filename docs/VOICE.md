@@ -19,3 +19,14 @@
 | Pandit | Retired Bookie | Dramatic, comic elder mentor |
 | Dattu Shetty ("Bhai") | Antagonist | Deep, measured, menacing |
 | Inspector Rathod | Corrupt Cop | Curt, transactional, arrogant |
+
+## 4. Required `voice_id` Manifest (`assets/audio/voice/<voice_id>.ogg`)
+Run `step_f_audio_test.tscn` (or `AudioManager.audit_missing_voice_files()`) to check which `.ogg` files are still missing. Currently all 16 lines below are `[MISSING — PLACEHOLDER SUBTITLES ONLY]`:
+- `m01_ravi_01`, `m01_salim_01`, `m01_meena_01`
+- `m02_salim_01`, `m02_ravi_01`
+- `m03_pandit_01`, `m03_ravi_01`
+- `m04_meena_01`, `m04_ravi_01`
+- `m05_meena_01`, `m05_ravi_01`
+- `m06_pandit_01`, `m06_ravi_01`
+- `m07_salim_01`
+- `m08_dattu_01`, `m08_ravi_01`
