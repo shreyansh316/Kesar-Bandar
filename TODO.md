@@ -53,4 +53,8 @@
 - [ ] Verify Phase 9 police chases & escape on phone
 
 ## Phase 10: Mission System & Missions 1–3
-- [ ] Data-driven mission system + Missions 1–3 (`Welcome Home`, `First Fare`, `Hafta`)
+- [x] Data-driven mission system + Missions 1–3 (`Welcome Home`, `First Fare`, `Hafta`) + save/load
+- [ ] Verify Phase 10 missions & HUD on phone
+
+## Phase 11: Characters, Dialogue & Voice
+- [ ] Named characters, Hinglish dialogue + English subtitles, `docs/VOICE.md`

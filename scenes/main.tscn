@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/npcs/pedestrian_manager.gd" id="13_pedmgr"]
 [ext_resource type="Script" path="res://scripts/vehicles/traffic_manager.gd" id="14_trfmgr"]
 [ext_resource type="Script" path="res://scripts/police/wanted_manager.gd" id="15_wanted"]
+[ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="16_mission"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -29,6 +30,9 @@ script = ExtResource("14_trfmgr")
 
 [node name="WantedManager" type="Node3D" parent="."]
 script = ExtResource("15_wanted")
+
+[node name="MissionManager" type="Node3D" parent="."]
+script = ExtResource("16_mission")
 
 [node name="Ravi" parent="." instance=ExtResource("3_ravi")]
 

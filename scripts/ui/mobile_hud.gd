@@ -37,6 +37,7 @@ signal camera_toggle_pressed
 
 @onready var perf_label: Label = $PerfLabel
 @onready var stats_label: Label = $StatsLabel
+@onready var mission_label: Label = $MissionLabel
 @onready var feedback_label: Label = $FeedbackLabel
 
 var _look_touch_index: int = -1
@@ -158,6 +159,10 @@ func update_wanted(level: int) -> void:
 
 func _refresh_stats_label() -> void:
 	stats_label.text = "%s | %s | %s%s" % [_hp_text, _wpn_text, _money_text, _wanted_text]
+
+
+func update_mission_text(text: String) -> void:
+	mission_label.text = text
 
 
 func show_feedback(message: String) -> void:

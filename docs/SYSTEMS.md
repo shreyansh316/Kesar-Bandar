@@ -59,3 +59,8 @@
 - **What it does:** `GameState` tracks `money` and `wanted_level` (0–3). `WantedManager` requires living witnesses (`witness_count > 0`) to raise wanted level, spawns foot officers and police jeeps, uses `RayCast3D` LOS (non-cheating) for pursuit and escape timers (2x faster on hidden vehicle swap), and enforces busted/wasted money penalties + respawn.
 - **How to use:** Call `wanted_mgr.report_crime(witnesses, severity)` and `wanted_mgr.notify_vehicle_changed()`.
 - **Known limits:** Police jeeps use `CharacterBody3D` + NavMesh rather than full `RaycastVehicle` to avoid getting stuck in alleys.
+
+## 13. Mission System (`scripts/missions/mission_manager.gd`, `data/missions/missions.json`)
+- **What it does:** Loads JSON missions with start markers, multi-step reach objectives, optional countdown timers, fail/retry, rewards, QA skip, and persistent `user://kesar_bandar_save.json` via `GameState`.
+- **How to use:** Tap `ACT` near a start beacon (or call `start_mission(id)`).
+- **Known limits:** Currently supports coordinate-reach and timed driving objectives; custom combat/chase triggers are added in Phase 12.

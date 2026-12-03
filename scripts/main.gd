@@ -4,6 +4,7 @@ const Area1District = preload("res://scripts/world/area1_district.gd")
 const PedestrianManager = preload("res://scripts/npcs/pedestrian_manager.gd")
 const TrafficManager = preload("res://scripts/vehicles/traffic_manager.gd")
 const WantedManager = preload("res://scripts/police/wanted_manager.gd")
+const MissionManager = preload("res://scripts/missions/mission_manager.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -12,6 +13,7 @@ const WantedManager = preload("res://scripts/police/wanted_manager.gd")
 @onready var ped_mgr: PedestrianManager = $PedestrianManager
 @onready var traffic_mgr: TrafficManager = $TrafficManager
 @onready var wanted_mgr: WantedManager = $WantedManager
+@onready var mission_mgr: MissionManager = $MissionManager
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -21,8 +23,20 @@ func _ready() -> void:
 	area1.set_focus_target(ravi)
 	ped_mgr.set_focus_target(ravi)
 	traffic_mgr.set_focus_target(ravi)
-	traffic_mgr.set_focus_target(ravi)
+	wanted_mgr.set_target(ravi)
+	mission_mgr.set_player_ref(ravi)
 	follow_camera.set_target(ravi)
+
+	GameState.money_changed.connect(mobile_hud.update_money)
+	GameState.wanted_changed.connect(mobile_hud.update_wanted)
+	mobile_hud.update_money(GameState.money)
+	mobile_hud.update_wanted(GameState.wanted_level)
+	wanted_mgr.busted_triggered.connect(_on_ravi_busted)
+	wanted_mgr.escaped_police.connect(func() -> void: mobile_hud.show_feedback("ESCAPED POLICE"))
+	mission_mgr.mission_started.connect(func(title: String) -> void: mobile_hud.show_feedback("MISSION: " + title))
+	mission_mgr.objective_updated.connect(mobile_hud.update_mission_text)
+	mission_mgr.mission_completed.connect(func(_id: String, rew: int) -> void: mobile_hud.show_feedback("PASSED +₹%d" % rew))
+	mission_mgr.mission_failed.connect(func(_id: String, r: String) -> void: mobile_hud.show_feedback("FAILED: " + r))
 	for node: Node in get_tree().get_nodes_in_group("vehicles"):
 		if node is RaycastVehicle:
 			var veh: RaycastVehicle = node
@@ -92,6 +106,9 @@ func _on_action_pressed() -> void:
 		if nearest != null:
 			_enter_vehicle(nearest)
 			return
+		if mission_mgr.get_active_mission_id().is_empty():
+			if mission_mgr.start_next_available_mission():
+				return
 	ravi.trigger_action()
 	mobile_hud.show_feedback("ACTION")
 
@@ -123,6 +140,7 @@ func _enter_vehicle(vehicle: RaycastVehicle) -> void:
 	area1.set_focus_target(vehicle)
 	ped_mgr.set_focus_target(vehicle)
 	traffic_mgr.set_focus_target(vehicle)
+	mission_mgr.set_player_ref(vehicle)
 	follow_camera.set_target(vehicle)
 	follow_camera.set_vehicle_mode(true)
 	mobile_hud.set_driving_mode(true)
@@ -146,12 +164,8 @@ func _exit_active_vehicle() -> void:
 	ped_mgr.set_focus_target(ravi)
 	traffic_mgr.set_focus_target(ravi)
 	wanted_mgr.set_target(ravi)
+	mission_mgr.set_player_ref(ravi)
 	follow_camera.set_target(ravi)
-
-	GameState.money_changed.connect(mobile_hud.update_money)
-	GameState.wanted_changed.connect(mobile_hud.update_wanted)
-	mobile_hud.update_money(GameState.money)
-	mobile_hud.update_wanted(GameState.wanted_level)
 	wanted_mgr.busted_triggered.connect(_on_ravi_busted)
 	wanted_mgr.escaped_police.connect(func() -> void: mobile_hud.show_feedback("ESCAPED POLICE"))
 	follow_camera.set_vehicle_mode(false)
