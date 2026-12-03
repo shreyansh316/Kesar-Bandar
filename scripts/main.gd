@@ -6,6 +6,7 @@ const TrafficManager = preload("res://scripts/vehicles/traffic_manager.gd")
 const WantedManager = preload("res://scripts/police/wanted_manager.gd")
 const MissionManager = preload("res://scripts/missions/mission_manager.gd")
 const DialogueManager = preload("res://scripts/ui/dialogue_manager.gd")
+const SideActivities = preload("res://scripts/world/side_activities.gd")
 
 @onready var ravi: CharacterBody3D = $Ravi
 @onready var follow_camera: Node3D = $FollowCamera
@@ -16,6 +17,7 @@ const DialogueManager = preload("res://scripts/ui/dialogue_manager.gd")
 @onready var wanted_mgr: WantedManager = $WantedManager
 @onready var mission_mgr: MissionManager = $MissionManager
 @onready var dialogue_mgr: DialogueManager = $DialogueManager
+@onready var side_act: SideActivities = $SideActivities
 
 var _active_vehicle: RaycastVehicle = null
 
@@ -64,10 +66,11 @@ func _ready() -> void:
 	ravi.died.connect(_on_ravi_died)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _active_vehicle == null:
 		ravi.set_camera_yaw(follow_camera.get_yaw())
 	else:
+		side_act.check_stunt_jump(_active_vehicle, delta)
 		var steer: float = mobile_hud.get_drive_steer()
 		var throttle: float = mobile_hud.get_drive_throttle()
 		var brake: float = mobile_hud.get_drive_brake()
@@ -110,6 +113,8 @@ func _on_action_pressed() -> void:
 		var nearest: RaycastVehicle = _find_nearest_enterable_vehicle()
 		if nearest != null:
 			_enter_vehicle(nearest)
+			return
+		if side_act.try_buy_food(ravi):
 			return
 		if mission_mgr.get_active_mission_id().is_empty():
 			if mission_mgr.start_next_available_mission():

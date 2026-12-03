@@ -61,4 +61,8 @@
 - [ ] Verify Phase 11 dialogue & subtitles on phone
 
 ## Phase 12: Missions 4–8 & Side Activities
-- [ ] Missions 4–8 + taxi runs, street races, stunt jumps, cricket mini-game, food stalls
+- [x] Missions 4–8 + taxi runs, street races, stunt jumps, cricket mini-game, food stalls, QA skip
+- [ ] Verify Phase 12 missions & side activities on phone
+
+## Phase 13: Art Pass (Indian Look)
+- [ ] Stylized textures (<=512px), film hoardings, signboards, truck art, clotheslines, wires, water tanks, puddles

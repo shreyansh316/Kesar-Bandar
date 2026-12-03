@@ -32,6 +32,81 @@
         {"type": "reach", "pos": [152.0, 0.1, -80.0], "radius": 4.5, "prompt": "Collect hafta from stall 1"},
         {"type": "reach", "pos": [152.0, 0.1, -15.0], "radius": 4.5, "prompt": "Confront the refusing shopkeeper"}
       ]
+    },
+    {
+      "id": "m04_auto_chase",
+      "title": "Auto Chase",
+      "start_pos": [146.0, 0.1, -55.0],
+      "reward_money": 800,
+      "time_limit": 75.0,
+      "objectives": [
+        {"type": "reach", "pos": [160.0, 0.1, -140.0], "radius": 7.0, "prompt": "Chase the thief's auto north out of Market Gali"},
+        {"type": "reach", "pos": [170.0, 0.1, -205.0], "radius": 7.0, "prompt": "Corner the auto near Rajhans Talkies"}
+      ]
+    },
+    {
+      "id": "m05_cassette_run",
+      "title": "Cassette Run",
+      "start_pos": [148.0, 0.1, -36.0],
+      "reward_money": 950,
+      "time_limit": 90.0,
+      "objectives": [
+        {"type": "reach", "pos": [-220.0, 0.1, -20.0], "radius": 7.0, "prompt": "Deliver Meena's cassettes to Seafront hawkers"},
+        {"type": "reach", "pos": [0.0, 0.1, 10.0], "radius": 6.0, "prompt": "Return safely to Chawl Lane"}
+      ]
+    },
+    {
+      "id": "m06_cricket_night",
+      "title": "Cricket Night",
+      "start_pos": [20.0, 0.1, -120.0],
+      "reward_money": 1100,
+      "time_limit": 0.0,
+      "objectives": [
+        {"type": "reach", "pos": [45.0, 0.1, -150.0], "radius": 5.5, "prompt": "Guard Pandit's betting den entrance"},
+        {"type": "reach", "pos": [55.0, 0.1, -165.0], "radius": 5.5, "prompt": "Drive off Dattu's enforcers"}
+      ]
+    },
+    {
+      "id": "m07_poster_wall",
+      "title": "Poster Wall",
+      "start_pos": [-216.0, 0.1, 5.0],
+      "reward_money": 1250,
+      "time_limit": 80.0,
+      "objectives": [
+        {"type": "reach", "pos": [-208.0, 0.1, -40.0], "radius": 6.0, "prompt": "Sabotage rival film hoarding at Seafront"},
+        {"type": "reach", "pos": [170.0, 0.1, -210.0], "radius": 7.0, "prompt": "Reach Rajhans Talkies before premiere"}
+      ]
+    },
+    {
+      "id": "m08_station_showdown",
+      "title": "Station Showdown",
+      "start_pos": [0.0, 0.1, -220.0],
+      "reward_money": 2000,
+      "time_limit": 0.0,
+      "objectives": [
+        {"type": "reach", "pos": [0.0, 0.1, -265.0], "radius": 6.0, "prompt": "Push onto Kesar Bandar Station platform"},
+        {"type": "reach", "pos": [45.0, 0.1, -268.0], "radius": 6.0, "prompt": "Stop Dattu's escape train"}
+      ]
+    },
+    {
+      "id": "side_taxi_run",
+      "title": "Side: Seafront Taxi Run",
+      "start_pos": [6.0, 0.1, 0.0],
+      "reward_money": 300,
+      "time_limit": 55.0,
+      "objectives": [
+        {"type": "reach", "pos": [-220.0, 0.1, 0.0], "radius": 7.0, "prompt": "Drop passenger at Seafront Promenade"}
+      ]
+    },
+    {
+      "id": "side_street_race",
+      "title": "Side: Station Street Race",
+      "start_pos": [0.0, 0.1, -40.0],
+      "reward_money": 500,
+      "time_limit": 45.0,
+      "objectives": [
+        {"type": "reach", "pos": [0.0, 0.1, -235.0], "radius": 8.0, "prompt": "Sprint to Station Road finish line"}
+      ]
     }
   ]
 }

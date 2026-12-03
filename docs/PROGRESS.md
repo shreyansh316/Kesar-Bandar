@@ -1,14 +1,14 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Phase 11 Complete → Starting Phase 12 (Missions 4–8 & Side Activities)
+**Current Phase:** Phase 12 Complete → Starting Phase 13 (Art Pass — Indian Look)
 **Branch:** `auto-build` (never push to `main`)
 
 ## Completed Phases (Headless Regression Passed)
-- **Phase 1–10:** Setup, controls, 7 vehicles, 1.5 km Area 1, pedestrians, traffic, combat, police, Missions 1–3.
-- **Phase 11:** `NamedCharacter` (Salim, Meena, etc.), `DialogueManager` (Hinglish + English subtitles, emotion tags, `voice_id` `.ogg` hook), `docs/VOICE.md`, `build/kesar-bandar-p11-debug.apk`.
+- **Phase 1–11:** Setup, controls, 7 vehicles, Area 1, NPCs, traffic, combat, police, M1–3, characters/dialogue.
+- **Phase 12:** Missions 4–8 (`Auto Chase`, `Cassette Run`, `Cricket Night`, `Poster Wall`, `Station Showdown`), side activities (`taxi_run`, `street_race`, Food Stall, Stunt Jump, Cricket mini-game), QA skip, `build/kesar-bandar-p12-debug.apk`.
 
 ## Untested on Phone (Pending User Verification at End)
-- Phase 3–11: Driving feel, FPS, combat, police, mission HUD, dialogue box readability on phone.
+- Phase 3–12: Full story & side-activity playtest, FPS, touch feel.
 
 ## Next Step
-Phase 12: Missions 4–8 (`Auto Chase`, `Cassette Run`, `Cricket Night`, `Poster Wall`, `Station Showdown`) + side activities (taxi runs, street races, stunt jumps, cricket mini-game, food stalls) + QA skip.
+Phase 13: Stylized low-poly 1992 Indian coastal art pass — procedural/AI 512px textures, film hoardings, shop signboards (fictional names), truck art, clotheslines, overhead wires, water tanks, monsoon puddles, `CREDITS.md` updates.

@@ -18,11 +18,15 @@
 [ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="16_mission"]
 [ext_resource type="Script" path="res://scripts/ui/dialogue_manager.gd" id="17_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/named_character.tscn" id="18_nc"]
+[ext_resource type="Script" path="res://scripts/world/side_activities.gd" id="19_sa"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
 [node name="Area1District" parent="." instance=ExtResource("2_area1")]
+
+[node name="SideActivities" type="Node3D" parent="."]
+script = ExtResource("19_sa")
 
 [node name="PedestrianManager" type="Node3D" parent="."]
 script = ExtResource("13_pedmgr")

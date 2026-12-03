@@ -69,3 +69,8 @@
 - **What it does:** `NamedCharacter` with distinct outfit/scarf colors and idle/talk head-bob animation; `DialogueManager` renders Hinglish text + English subtitles, emotion tags, and optional `res://assets/audio/voice/<voice_id>.ogg` playback.
 - **How to use:** Call `dialogue_mgr.play_sequence("m01_intro")` and tap `ACT` to advance.
 - **Known limits:** No TTS shipped yet; see `docs/VOICE.md` for actor swap-in workflow.
+
+## 15. Side Activities (`scripts/world/side_activities.gd`, `data/missions/missions.json`)
+- **What it does:** Adds Food Stall health restoration (`₹25` -> `+40 HP`), Seafront Stunt Jump bonus (`₹150`), Cricket timing mini-game (`₹50`), and data-driven Taxi Run & Street Race side missions, plus `skip_active_mission()` for QA.
+- **How to use:** Tap `ACT` at the Chawl Tea Stall to eat, hit the Seafront ramp at >12 m/s, or start side missions from `MissionManager`.
+- **Known limits:** Cricket mini-game exposes `play_cricket_swing(accuracy)` for UI/mission integration.
