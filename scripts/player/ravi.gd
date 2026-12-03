@@ -20,11 +20,16 @@ const WeaponData = preload("res://scripts/combat/weapon_data.gd")
 @export var auto_aim_cone_deg: float = 60.0
 
 @onready var visual_root: Node3D = $VisualRoot
+@onready var left_leg: Node3D = $VisualRoot/LeftLeg
+@onready var right_leg: Node3D = $VisualRoot/RightLeg
+@onready var left_arm: Node3D = $VisualRoot/LeftArm
+@onready var right_arm: Node3D = $VisualRoot/RightArm
 @onready var gun_player: AudioStreamPlayer3D = $Audio/GunPlayer
 @onready var melee_player: AudioStreamPlayer3D = $Audio/MeleePlayer
 
 var health: float = 100.0
 var is_dead: bool = false
+var _anim_time: float = 0.0
 
 var _weapons: Array[WeaponData] = []
 var _ammo_by_weapon: Dictionary = {}
@@ -214,6 +219,24 @@ func _physics_process(delta: float) -> void:
 		visual_root.rotation.y = lerp_angle(visual_root.rotation.y, target_yaw, clampf(turn_speed * delta, 0.0, 1.0))
 
 	move_and_slide()
+	_update_limb_animation(delta)
+
+
+func _update_limb_animation(delta: float) -> void:
+	var horiz_spd: float = Vector2(velocity.x, velocity.z).length()
+	if horiz_spd > 0.3:
+		_anim_time += delta * (horiz_spd * 2.2)
+		var swing: float = sin(_anim_time) * clampf(horiz_spd / sprint_speed, 0.25, 1.0) * 0.65
+		left_leg.rotation.x = swing
+		right_leg.rotation.x = -swing
+		left_arm.rotation.x = -swing * 0.8
+		right_arm.rotation.x = swing * 0.8
+	else:
+		_anim_time += delta * 2.0
+		left_leg.rotation.x = lerpf(left_leg.rotation.x, 0.0, 0.2)
+		right_leg.rotation.x = lerpf(right_leg.rotation.x, 0.0, 0.2)
+		left_arm.rotation.x = lerpf(left_arm.rotation.x, sin(_anim_time) * 0.04, 0.2)
+		right_arm.rotation.x = lerpf(right_arm.rotation.x, -sin(_anim_time) * 0.04, 0.2)
 
 
 func _get_combined_move_input() -> Vector2:

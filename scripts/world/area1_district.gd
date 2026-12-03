@@ -68,6 +68,8 @@ func _build_district_geometry() -> void:
 	var mat_road: StandardMaterial3D = _make_mat(Color(0.19, 0.2, 0.22, 1.0))
 	var mat_sidewalk: StandardMaterial3D = _make_mat(Color(0.54, 0.51, 0.46, 1.0))
 	var mat_gold: StandardMaterial3D = _make_mat(Color(0.95, 0.72, 0.16, 1.0))
+	var mat_cloth_red: StandardMaterial3D = _make_mat(Color(0.84, 0.24, 0.22, 1.0))
+	var mat_cloth_cyan: StandardMaterial3D = _make_mat(Color(0.18, 0.68, 0.72, 1.0))
 	var mat_hoarding: StandardMaterial3D = _make_textured_mat("res://assets/textures/film_hoarding.png", Color.WHITE, Vector3(1.0, 1.0, 1.0))
 	var mat_tank: StandardMaterial3D = _make_mat(Color(0.08, 0.12, 0.18, 1.0))
 	var mat_wire: StandardMaterial3D = _make_mat(Color(0.08, 0.08, 0.09, 1.0))
@@ -88,12 +90,18 @@ func _build_district_geometry() -> void:
 	for z_off: float in [-38.0, -10.0, 18.0, 46.0]:
 		_add_static_box(chawl, Vector3(-18, 5, z_off), Vector3(12, 10, 22), mat_ochre)
 		_add_static_box(chawl, Vector3(18, 5, z_off), Vector3(12, 10, 22), mat_teal)
-		# Rooftop water tanks, clotheslines, overhead wires
+		# Balconies, shop awnings, rooftop water tanks, clotheslines, overhead wires, street lamps
+		_add_box_visual(chawl, Vector3(-11.4, 5.2, z_off), Vector3(1.4, 0.25, 18.0), mat_sidewalk)
+		_add_box_visual(chawl, Vector3(11.4, 5.2, z_off), Vector3(1.4, 0.25, 18.0), mat_sidewalk)
+		_add_box_visual(chawl, Vector3(-11.2, 3.0, z_off + 4.0), Vector3(1.8, 0.2, 6.0), mat_gold)
 		_add_box_visual(chawl, Vector3(-16, 10.7, z_off), Vector3(1.8, 1.4, 1.8), mat_tank)
 		_add_box_visual(chawl, Vector3(16, 10.7, z_off), Vector3(1.8, 1.4, 1.8), mat_tank)
 		_add_box_visual(chawl, Vector3(0, 6.2, z_off), Vector3(24, 0.05, 0.05), mat_wire)
 		_add_box_visual(chawl, Vector3(-3, 5.7, z_off), Vector3(1.1, 0.9, 0.08), mat_gold)
-		_add_box_visual(chawl, Vector3(2, 5.7, z_off), Vector3(1.1, 0.9, 0.08), mat_terra)
+		_add_box_visual(chawl, Vector3(2, 5.7, z_off), Vector3(1.1, 0.9, 0.08), mat_cloth_red)
+		_add_box_visual(chawl, Vector3(4.2, 5.7, z_off), Vector3(0.9, 0.8, 0.08), mat_cloth_cyan)
+		_add_box_visual(chawl, Vector3(-6.8, 2.8, z_off + 8.0), Vector3(0.22, 5.6, 0.22), mat_wire)
+		_add_box_visual(chawl, Vector3(-6.2, 5.5, z_off + 8.0), Vector3(1.2, 0.22, 0.4), mat_gold)
 	_add_signboard(chawl, Vector3(-11.8, 3.2, 18.0), "RAMESH CHAI", 90.0)
 	_add_box_visual(chawl, Vector3(1.5, 0.03, 12.0), Vector3(4.5, 0.02, 4.5), mat_puddle)
 
@@ -109,12 +117,15 @@ func _build_district_geometry() -> void:
 	_add_signboard(market, Vector3(170.8, 3.4, -60.0), "KESAR PROVISION", -90.0)
 	_add_box_visual(market, Vector3(160.0, 0.03, -45.0), Vector3(5.0, 0.02, 5.0), mat_puddle)
 
-	# Seafront (promenade wall, hoarding wall, stunt ramp)
+	# Seafront (promenade wall, hoarding wall, stunt ramp, palm trunks/canopies)
 	var seafront: Node3D = $ZoneSeafront
 	_add_static_box(seafront, Vector3(-240, 0.6, 0), Vector3(3, 1.2, 640), mat_sidewalk)
 	_add_static_box(seafront, Vector3(-206, 4.0, -40), Vector3(1.5, 8.0, 28), mat_hoarding) # Film hoarding wall
 	_add_signboard(seafront, Vector3(-205.0, 5.0, -40.0), "RAJHANS: DHOOP CHAON", 90.0)
-	_add_ramp(seafront, Vector3(-220, 0.7, 50), Vector3(6, 0.4, 9), -15.0, mat_terra)
+	_add_ramp(seafront, Vector3(-220, 0.7, 50), Vector3(6, 0.4, 9), -15.0, mat_cloth_red)
+	for pz: float in [-80.0, -30.0, 20.0, 70.0]:
+		_add_box_visual(seafront, Vector3(-234, 3.0, pz), Vector3(0.45, 6.0, 0.45), mat_tank)
+		_add_box_visual(seafront, Vector3(-234, 6.2, pz), Vector3(3.2, 0.9, 3.2), mat_cloth_cyan)
 
 	# Station Road (platform & station hall)
 	var station: Node3D = $ZoneStation
@@ -122,11 +133,17 @@ func _build_district_geometry() -> void:
 	_add_static_box(station, Vector3(0, 5.0, -286), Vector3(70, 10, 14), mat_cream)
 	_add_signboard(station, Vector3(0.0, 7.5, -278.5), "KESAR BANDAR JN", 0.0)
 
-	# Rajhans Talkies (cinema hall + marquee)
+	# Rajhans Talkies (cinema hall + glowing marquee)
 	var cinema: Node3D = $ZoneCinema
 	_add_static_box(cinema, Vector3(185, 6.5, -210), Vector3(28, 13, 24), mat_terra)
 	_add_static_box(cinema, Vector3(170, 4.5, -210), Vector3(4, 1.8, 14), mat_gold)
 	_add_signboard(cinema, Vector3(167.8, 4.8, -210.0), "RAJHANS TALKIES", -90.0)
+	var marquee_light: OmniLight3D = OmniLight3D.new()
+	marquee_light.position = Vector3(165.0, 5.5, -210.0)
+	marquee_light.light_color = Color(1.0, 0.78, 0.35)
+	marquee_light.light_energy = 3.5
+	marquee_light.omni_range = 24.0
+	cinema.add_child(marquee_light)
 
 
 func _bake_navmesh_if_needed() -> void:

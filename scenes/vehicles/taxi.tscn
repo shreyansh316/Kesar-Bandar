@@ -63,6 +63,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2.06)
 mesh = SubResource("BoxMesh_bumper")
 surface_material_override/0 = SubResource("StandardMaterial3D_chrome")
 
+[node name="TaxiRoofSign" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.32, 0, 0, 0, 0.18, 0, 0, 0, 0.22, 0, 1.48, -0.1)
+mesh = SubResource("BoxMesh_cabin")
+surface_material_override/0 = SubResource("StandardMaterial3D_yellow")
+
+[node name="Windshield" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.92, 0, 0, 0, 0.72, 0.35, 0, -0.35, 0.14, 0, 1.08, -0.96)
+mesh = SubResource("BoxMesh_cabin")
+surface_material_override/0 = SubResource("StandardMaterial3D_tire")
+
 [node name="WheelMeshFL" type="Node3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.34, -1.3)
 

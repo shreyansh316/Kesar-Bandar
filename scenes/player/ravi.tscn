@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/ravi.gd" id="1_ravi"]
 [ext_resource type="AudioStream" path="res://assets/audio/gun_shot.wav" id="2_gun"]
@@ -8,14 +8,17 @@
 radius = 0.36
 height = 1.75
 
-[sub_resource type="BoxMesh" id="BoxMesh_legs"]
-size = Vector3(0.46, 0.78, 0.3)
+[sub_resource type="BoxMesh" id="BoxMesh_limb"]
+size = Vector3(0.18, 0.72, 0.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trousers"]
 albedo_color = Color(0.14, 0.17, 0.24, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.15, 0.58, 0.16)
+
 [sub_resource type="BoxMesh" id="BoxMesh_torso"]
-size = Vector3(0.54, 0.62, 0.32)
+size = Vector3(0.5, 0.62, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shirt"]
 albedo_color = Color(0.92, 0.45, 0.12, 1)
@@ -27,8 +30,8 @@ height = 0.38
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
 albedo_color = Color(0.76, 0.53, 0.38, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_visor"]
-size = Vector3(0.24, 0.08, 0.14)
+[sub_resource type="BoxMesh" id="BoxMesh_hair"]
+size = Vector3(0.34, 0.14, 0.34)
 
 [node name="Ravi" type="CharacterBody3D"]
 collision_layer = 2
@@ -41,24 +44,39 @@ shape = SubResource("CapsuleShape3D_ravi")
 
 [node name="VisualRoot" type="Node3D" parent="."]
 
-[node name="Legs" type="MeshInstance3D" parent="VisualRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
-mesh = SubResource("BoxMesh_legs")
+[node name="LeftLeg" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.36, 0)
+mesh = SubResource("BoxMesh_limb")
+surface_material_override/0 = SubResource("StandardMaterial3D_trousers")
+
+[node name="RightLeg" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.36, 0)
+mesh = SubResource("BoxMesh_limb")
 surface_material_override/0 = SubResource("StandardMaterial3D_trousers")
 
 [node name="Torso" type="MeshInstance3D" parent="VisualRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 mesh = SubResource("BoxMesh_torso")
 surface_material_override/0 = SubResource("StandardMaterial3D_shirt")
 
+[node name="LeftArm" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 1.02, 0)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_shirt")
+
+[node name="RightArm" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.02, 0)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_shirt")
+
 [node name="Head" type="MeshInstance3D" parent="VisualRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
 mesh = SubResource("SphereMesh_head")
 surface_material_override/0 = SubResource("StandardMaterial3D_skin")
 
-[node name="FacingMarker" type="MeshInstance3D" parent="VisualRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.16)
-mesh = SubResource("BoxMesh_visor")
+[node name="Hair" type="MeshInstance3D" parent="VisualRoot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.02)
+mesh = SubResource("BoxMesh_hair")
 surface_material_override/0 = SubResource("StandardMaterial3D_trousers")
 
 [node name="Audio" type="Node3D" parent="."]

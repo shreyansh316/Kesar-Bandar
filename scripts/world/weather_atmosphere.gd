@@ -52,10 +52,20 @@ func _apply_time_of_day() -> void:
 		_sun.light_color = Color(1.0, 0.92, 0.8) if is_day else Color(0.55, 0.65, 0.92)
 
 	if _env != null and _env.environment != null:
-		var fog_col: Color = Color(0.86, 0.72, 0.56) if is_day else Color(0.12, 0.16, 0.28)
+		var fog_col: Color
+		if sun_elev > 0.35:
+			fog_col = Color(0.68, 0.82, 0.94) # Crisp bright day
+		elif is_day:
+			fog_col = Color(0.92, 0.68, 0.45) # Warm golden coastal evening
+		else:
+			fog_col = Color(0.09, 0.13, 0.24) # Deep coastal night
 		if is_raining:
 			fog_col = fog_col.lerp(Color(0.32, 0.38, 0.46), 0.55)
 		_env.environment.fog_light_color = fog_col
+		if _env.environment.sky != null and _env.environment.sky.sky_material is ProceduralSkyMaterial:
+			var sky_mat: ProceduralSkyMaterial = _env.environment.sky.sky_material as ProceduralSkyMaterial
+			sky_mat.sky_horizon_color = fog_col
+			sky_mat.sky_top_color = Color(0.22, 0.52, 0.85) if sun_elev > 0.35 else (Color(0.24, 0.45, 0.72) if is_day else Color(0.04, 0.06, 0.14))
 
 
 func _create_rain_particles() -> void:

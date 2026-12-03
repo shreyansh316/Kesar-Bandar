@@ -13,6 +13,8 @@ enum BehaviorRole { STROLLER, CHAI_STALL, BARGAINING, CHATTING_PAIR }
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var visual: Node3D = $Visual
 @onready var torso_mesh: MeshInstance3D = $Visual/Torso
+@onready var left_leg: Node3D = $Visual/LeftLeg
+@onready var right_leg: Node3D = $Visual/RightLeg
 @onready var col_shape: CollisionShape3D = $CollisionShape3D
 
 var state: State = State.IDLE
@@ -27,7 +29,7 @@ var _last_progress_pos: Vector3 = Vector3.ZERO
 var _roam_origin: Vector3 = Vector3.ZERO
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity") as float
 
-static var _cached_mats: Array[StandardMaterial3D] = []
+var _shirt_mat: StandardMaterial3D = null
 
 const SHIRT_COLORS: Array[Color] = [
 	Color(0.92, 0.48, 0.16, 1.0),
@@ -41,11 +43,8 @@ const SHIRT_COLORS: Array[Color] = [
 func _ready() -> void:
 	add_to_group("pedestrians")
 	nav_agent.velocity_computed.connect(_on_nav_velocity_computed)
-	if _cached_mats.is_empty():
-		for col: Color in SHIRT_COLORS:
-			var m: StandardMaterial3D = StandardMaterial3D.new()
-			m.albedo_color = col
-			_cached_mats.append(m)
+	_shirt_mat = StandardMaterial3D.new()
+	torso_mesh.set_surface_override_material(0, _shirt_mat)
 
 
 func activate(spawn_pos: Vector3, variant_idx: int, assigned_role: BehaviorRole) -> void:
@@ -61,8 +60,8 @@ func activate(spawn_pos: Vector3, variant_idx: int, assigned_role: BehaviorRole)
 	_last_progress_pos = spawn_pos
 	_stuck_timer = 0.0
 
-	if not _cached_mats.is_empty():
-		torso_mesh.set_surface_override_material(0, _cached_mats[variant_idx % _cached_mats.size()])
+	if _shirt_mat != null:
+		_shirt_mat.albedo_color = SHIRT_COLORS[variant_idx % SHIRT_COLORS.size()]
 
 	if role == BehaviorRole.CHATTING_PAIR or role == BehaviorRole.BARGAINING:
 		_enter_state(State.TALK, randf_range(2.5, 5.0))
@@ -180,6 +179,14 @@ func _physics_process(delta: float) -> void:
 				deactivate()
 
 	move_and_slide()
+	var spd_2d: float = Vector2(velocity.x, velocity.z).length()
+	if spd_2d > 0.25 and state != State.DEAD:
+		var swing: float = sin(Time.get_ticks_msec() * 0.008) * 0.55
+		left_leg.rotation.x = swing
+		right_leg.rotation.x = -swing
+	else:
+		left_leg.rotation.x = 0.0
+		right_leg.rotation.x = 0.0
 
 
 func _on_nav_velocity_computed(safe_velocity: Vector3) -> void:

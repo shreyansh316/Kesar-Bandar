@@ -1,6 +1,6 @@
 # Kesar Bandar — Autonomous Build Progress (`auto-build`)
 
-**Current Phase:** Improvement Run — Step B Complete → Starting Step C (Visual Quality)
+**Current Phase:** Improvement Run — Step C Complete → Starting Step D (Missions & Story)
 **Branch:** `auto-build` (never push to `main`)
 
 ## Completed Phases (Headless Regression Passed — 0 Errors, 0 Warnings)
@@ -19,6 +19,9 @@
 - **Phase 13:** Stylized 1992 Indian art pass (<=512px textures, truck art, hoardings, signboards, wires, tanks, puddles), `build/kesar-bandar-p13-debug.apk`.
 - **Phase 14:** `AudioManager` (5 buses + fictional radio), `WeatherAtmosphere` (day/night + monsoon rain), `build/kesar-bandar-p14-debug.apk`.
 - **Phase 15:** `GameMenus` (Pause/Settings: quality, subtitles, volume sliders), persistent save/load, [docs/PERF.md](docs/PERF.md), [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md), [KNOWN_WEAKNESSES.md](../KNOWN_WEAKNESSES.md), 10-min (36,000-tick) simulated soak pass (`33.25 MB -> 33.22 MB`, `0` orphans), `build/kesar-bandar-p15-debug.apk`.
+- **Step A (Phone Test Tools):** Auto-benchmark mode, in-game vehicle tuning drawer, on-screen FPS/RAM/draw-call overlay, `build/kesar-bandar-stepA-debug.apk`.
+- **Step B (Driving Feel & Controls):** Per-vehicle turning-circle & slide-recovery tuning, `Auto-Steer Assist`, 3 adversarial driving tests, `build/kesar-bandar-stepB-debug.apk`.
+- **Step C (Visual Quality):** Articulated limbs + walk/idle animation for Ravi & pedestrians, taxi roof sign/windshield, district balconies/awnings/lamps/palms, Rajhans Talkies night marquee `OmniLight3D`, distinct Day/Evening/Night sky/fog, fixed ocean bleed (`x=-992`) and laundry solid materials, 15 Vulkan screenshots (`DrawCalls=87`, `Primitives=11012`), `build/kesar-bandar-stepC-debug.apk`.
 
 ## UNTESTED on Phone (Pending User Hardware Verification)
 - **Touch Feel:** Vehicle steering/pedals, `WPN`/`MENU` button reachability, auto-aim cone feel.
